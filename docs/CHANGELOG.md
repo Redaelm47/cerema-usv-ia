@@ -2,6 +2,10 @@
 
 Ce fichier répertorie les principales évolutions du projet.
 
+## 2026-11-29
+
+- Simulateur, alerte animée pour la démo : quand la chaîne lit la plaque, une carte « Navire identifié » (immatriculation en grand, type, piste, confiance de lecture, position) s'affiche sur la mer, puis part vers la station sol comme un mail envoyé et la station confirme « Alerte envoyée à la station sol », en 4 s. Elle reste visible interface masquée, jamais dans l'image envoyée à la chaîne ni en mode campagne ; l'alerte partielle garde un bandeau discret. La passerelle ajoute au message `alert` des champs facultatifs repris du contrat 3 (`complete`, `immatriculation`, `types`, `id_piste`, `confiance_immatriculation`, `raison`) ; les anciens messages restent acceptés.
+
 ## 2026-11-27
 
 - Démo du tuteur fiable : la plaque est lue et l'alerte complète envoyée dans 5 essais en temps réel sur 5 (de 38 à 78 s), contre 1 sur 3 avant. Trois causes corrigées. Le suivi (`ia/suivi`) tient compte du tangage de la caméra à ras de l'eau : l'écart vertical compte moins et la vitesse verticale n'est plus prolongée (changements de numéro sur le chalutier de 104 à 16, rien ne change sur Dingle ni sur la scène Blender 01). La chaîne (`ia/chaine`) n'abandonne plus une approche sur une seule boîte plus petite : la largeur est lissée sur une demi-seconde. Le scénario fixe son chalutier : le modèle 3D était tiré au hasard, et une fois sur quatre c'était un chalutier hauturier de 80 m, jugé assez gros pour lire de 200 m alors que ses lettres font 11 px. Scénarios : modèle 3D et immatriculation fixables par navire, et `?campagne=1&scenario=nom` pour rejouer un scénario à l'identique.

@@ -59,6 +59,9 @@ Tant que la carte est ouverte, la simulation continue mais la vue 3D n'est pas d
 - **Route du drone** : dans la carte, outil « Route du drone », puis un clic par point de passage, Entrée ou double-clic pour la lancer. Le drone la suit en boucle à 3 nœuds (5 nœuds au plus), comme une mission ArduPilot. Quand la chaîne IA décide une approche, elle prend la main ; à la fin de l'approche, le drone reprend sa route. « Prendre la main » puis la rendre fait de même.
 - **Scénario rejouable** : `?scenario=nom` charge `public/scenarios/nom.json` (météo, heure, position et route du drone, navires avec type, cap, vitesse et route, trafic automatique coupé ou non). Un navire peut aussi fixer son modèle 3D (`"model": "trawler-breton.glb"`, ou `"procedural"`) et, pour un modèle 3D, son immatriculation ou son nom (`"name"`) ; sinon ils sont tirés au hasard. Le même fichier sert pour la démo et pour les essais en série : `?campagne=1&scenario=nom&episodes=4` le rejoue image par image, à l'identique, avec les mesures de la campagne.
 - **Démo pour le tuteur** : `?scenario=demo-tuteur&bridge=1`. Le drone patrouille devant Le Dellec, un petit chalutier breton (12 m, BR 521347) croise sa route à 160 m sur une mer calme ; la chaîne le détecte, s'approche, lit la plaque et envoie l'alerte complète à la station sol en 40 s environ (de 38 à 78 s sur cinq essais en temps réel sur un Mac), puis le drone repart.
+  Quand la plaque est lue, une carte « Navire identifié » montre l'immatriculation en grand, puis part vers la station sol comme un mail qu'on envoie, en 4 s ; elle reste visible interface masquée (touche `H`). Pour la déclencher sans la chaîne, dans la console : `__sim.onCommand({type:'alert', complete:true, immatriculation:'BR 521347', types:['peche'], id_piste:5})`.
+
+  ![Alerte complète dans la démo, interface masquée](docs/alerte-carte.jpg)
 
 ### Campagnes : des centaines d'épisodes en temps simulé
 
@@ -126,7 +129,7 @@ Quand la chaîne est branchée :
 - la caméra passe en 2028×1520, le mode par défaut de l'IMX500 dans `camera_pi.py` (bandes noires si la fenêtre n'a pas ce format, `?cam=` pour une autre taille) ;
 - les seuils de la chaîne sont ramenés à cette taille d'image, comme sur le Pi ;
 - les boîtes de la chaîne s'affichent en bleu avec le numéro de piste, le type et l'immatriculation lue ; la vérité terrain du simulateur (touche `B`) reste en doré ;
-- les alertes de la chaîne apparaissent dans le HUD, et quand elle décide une approche, elle pilote le drone vers le relèvement de la boîte. L'opérateur qui prend la main passe avant elle ;
+- les alertes de la chaîne apparaissent dans le HUD ; l'alerte complète (plaque lue) s'affiche en grand, une carte « Navire identifié » qui part vers la station sol, et reste visible interface masquée (pas en mode campagne). Quand la chaîne décide une approche, elle pilote le drone vers le relèvement de la boîte. L'opérateur qui prend la main passe avant elle ;
 - les chalutiers portent une immatriculation française peinte sur l'avant (par exemple « GV 978805 »), lisible par l'expert OCR ;
 - pendant une approche, la chaîne reçoit la distance réelle au navire, mesurée dans le simulateur comme le ferait un AIS ou un télémètre ; à la fin de l'approche, le drone reprend sa route ;
 - journal des décisions et messages dans `bridge/runs/`, et `bridge/runs/apercu.jpg` montre la dernière image vue avec les boîtes de la chaîne.
@@ -166,6 +169,7 @@ Ensuite, cliquer sur l'icône « lien » du HUD, ou ouvrir `/?bridge=1`. L'exemp
 | `{"type":"route","points":[{"lat":48.346,"lon":-4.577}],"loop":true,"speed_mps":1.5}` | nouvelle route du drone, suivie en boucle |
 | `{"type":"mission"}` | reprise de la route (fin d'approche) |
 | `{"type":"alert","text":"Navire détecté","detail":"..."}` | bandeau d'alerte dans le HUD |
+| `{"type":"alert","text":"Alerte complète · BR 521347","complete":true,"immatriculation":"BR 521347","types":["peche"],"id_piste":5,"confiance_immatriculation":0.92}` | alerte complète : carte « Navire identifié » avec la plaque, qui part vers la station sol (4 s) ; `complete:false` garde le bandeau, avec un point gris |
 | `{"type":"detections","boxes":[{"bbox":[x0,y0,x1,y1],"label":"bateau","score":0.8}]}` | affichage des détections |
 
 ## Ce qui est simulé, et comment
