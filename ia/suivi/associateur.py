@@ -36,6 +36,10 @@ class ReglagesSuivi:
     # l'image (simulateur, caméra à 45 cm : 62 px d'une image à l'autre en médiane contre 6 px horizontalement).
     poids_vertical: float = 0.3       # l'écart vertical compte moins que l'écart horizontal (1 : autant)
     vitesse_verticale: bool = False   # la vitesse verticale d'une boîte vient du tangage : on ne la prolonge pas
+    # Une boîte qui couvre d'un coup une grande part de l'image n'ouvre pas de piste : éblouissement, gouttes ou buée
+    # sur l'objectif (campagne du 27/11/2026 : dans 28 % des épisodes de pluie et 24 % des couchers de soleil). Un vrai
+    # navire aussi proche a été suivi pendant qu'il grossissait : sa piste continue, seule l'ouverture est refusée.
+    part_image_max_nouvelle: float = 0.4
 
 
 @dataclass
@@ -65,8 +69,12 @@ class Associateur:
         self._prochain = 1
         self._t: float | None = None
 
-    def mettre_a_jour(self, detections: list[tuple[float, float, float, float, float]], t: float) -> list[Piste]:
-        """Détections (x, y, largeur, hauteur, confiance) de l'image à la date `t` -> pistes vues sur cette image."""
+    def mettre_a_jour(self, detections: list[tuple[float, float, float, float, float]], t: float,
+                      taille_image: tuple[float, float] | None = None) -> list[Piste]:
+        """Détections (x, y, largeur, hauteur, confiance) de l'image à la date `t` -> pistes vues sur cette image.
+
+        `taille_image` (largeur, hauteur) : sans elle, les boîtes géantes ne sont pas reconnues.
+        """
         r = self.reglages
         dt = 0.0 if self._t is None else max(t - self._t, 0.0)
         self._t = t
@@ -79,6 +87,8 @@ class Associateur:
 
         sures = [d for d in detections if d[4] >= r.confiance_haute]
         douteuses = [d for d in detections if r.confiance_basse <= d[4] < r.confiance_haute]
+        # une boîte géante ne peut ni ouvrir une piste, ni empêcher un navire visible dessous d'en ouvrir une
+        ouvrantes = [d for d in sures if not self._geante(d, taille_image)]
         libres = list(self.pistes)
         vues: list[Piste] = []
         for groupe in (sures, douteuses):
@@ -89,8 +99,10 @@ class Associateur:
                 vues.append(piste)
             if groupe is sures:
                 for detection in restantes:
+                    if self._geante(detection, taille_image):
+                        continue
                     recentes = [p for p in self.pistes if t - p.vue <= r.duree_doublon_s]
-                    if self._seule(detection, recentes, sures):
+                    if self._seule(detection, recentes, ouvrantes):
                         piste = Piste(self._prochain, tuple(detection[:4]), detection[4], t)
                         piste.centre_predit = piste.centre
                         self._prochain += 1
@@ -115,6 +127,13 @@ class Associateur:
             elif piste.cachee >= self.reglages.images_doublon:
                 self.pistes.remove(piste)
         return rendues
+
+    def _geante(self, detection, taille_image: tuple[float, float] | None) -> bool:
+        """Boîte qui couvre plus de `part_image_max_nouvelle` de l'image (voir ReglagesSuivi)."""
+        if taille_image is None:
+            return False
+        largeur, hauteur = taille_image
+        return detection[2] * detection[3] > self.reglages.part_image_max_nouvelle * largeur * hauteur
 
     def _portee(self, piste: Piste, t: float) -> float:
         r = self.reglages

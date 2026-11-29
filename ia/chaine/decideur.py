@@ -10,6 +10,9 @@ from .garde_fous import approche_a_abandonner, approche_autorisee
 from .reglages import Contexte, Reglages
 
 
+TYPE_IMAGE_REJETEE = "type_image_rejetee"  # tentatives de type perdues parce que le filtre qualité rejetait l'image
+
+
 class Action(str, Enum):
     ATTENDRE = "attendre"
     EXPERT_TYPE = "expert_type"
@@ -55,7 +58,9 @@ def decider(fiche: FicheNavire, t: float, contexte: Contexte, reglages: Reglages
 
     # 1. Type encore inconnu ?
     if not fiche.type_connu and fiche.largeur_px >= reglages.largeur_min_type_px:
-        if tentatives.get("type", 0) < reglages.max_tentatives_type:
+        # Deux budgets : les avis de l'expert, et les images que le filtre qualité a rejetées avant lui.
+        if (tentatives.get("type", 0) < reglages.max_tentatives_type
+                and tentatives.get(TYPE_IMAGE_REJETEE, 0) < reglages.max_tentatives_type):
             return essayer(Action.EXPERT_TYPE, "type", "type inconnu")
         if fiche.largeur_px >= reglages.croissance_nouvel_essai_type * fiche.interne.largeur_dernier_type:
             return essayer(Action.EXPERT_TYPE, "type", "type hésitant, navire plus gros")
