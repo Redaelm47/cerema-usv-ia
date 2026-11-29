@@ -63,6 +63,13 @@ Pas de `bilan.json` : la passerelle ne l'écrit qu'à la fin d'une campagne, et 
 
 Les chemins du cluster sont abrégés en `~/` dans ces fichiers.
 
+### Essais préparatoires
+
+Juste avant la campagne, sur le cluster, avec le commit b530b88 ([`essais_preparatoires/`](essais_preparatoires)) :
+
+- `essai_0045_mode_normal` : la chaîne en mode normal (temps réel) pendant 120 s, pour mesurer le débit hors campagne (0,6 img/s relevé, chiffre peu fiable, voir `PROBLEMES.md`) ;
+- `essai_0048_campagne_courte` : une campagne de 2 épisodes de 60 s, pour vérifier la chaîne complète sur le nœud (`bilan.json` : 0,033 h simulée en 59 s, `best4_2` sur `cuda:0`).
+
 ## Refaire
 
 Le bilan, depuis la racine du dépôt :
