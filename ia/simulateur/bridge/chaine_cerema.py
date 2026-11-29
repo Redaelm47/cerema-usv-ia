@@ -299,7 +299,19 @@ class Pont:
             etat = f.decision.etat.value if hasattr(f.decision.etat, "value") else str(f.decision.etat)
             if etat not in ("nouvelle", "confirmee"):
                 etiquette += f" · {etat.replace('_', ' ')}"
-            out.append({"bbox": [x, y, x + w, y + h], "label": etiquette, "score": f.suivi.confiance})
+            boite = {"bbox": [x, y, x + w, y + h], "label": etiquette, "score": f.suivi.confiance,
+                     # champs facultatifs pour le panneau « Chaîne IA » du simulateur (de la détection à l'alerte)
+                     "id_piste": f.id_piste, "etat": etat, "images_sures": f.suivi.images_sures,
+                     "images_confirmation": self.reglages.images_confirmation,
+                     "types": list(f.experts.types), "confiance_type": round(f.experts.confiance_type, 2),
+                     "immatriculation": f.experts.immatriculation, "lecture": f.interne.lecture_candidate,
+                     "essais_ocr": f.decision.tentatives.get("ocr", 0) + f.decision.tentatives.get("ocr_precoce", 0),
+                     "cible": self.drone.cible == f.id_piste}
+            if boite["cible"]:
+                distance = getattr(self.drone, "distance_mesuree_m", None) or self.drone.distance_m
+                boite["distance_m"] = None if distance is None else round(float(distance), 1)
+                boite["distance_arret_m"] = round(float(self.drone.distance_arret_m), 1)
+            out.append(boite)
         return {"type": "detections", "boxes": out}
 
     def traduire_messages(self):

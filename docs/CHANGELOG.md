@@ -5,6 +5,7 @@ Ce fichier répertorie les principales évolutions du projet.
 ## 2026-11-29
 
 - Simulateur, alerte animée pour la démo : quand la chaîne lit la plaque, une carte « Navire identifié » (immatriculation en grand, type, piste, confiance de lecture, position) s'affiche sur la mer, puis part vers la station sol comme un mail envoyé et la station confirme « Alerte envoyée à la station sol », en 4 s. Elle reste visible interface masquée, jamais dans l'image envoyée à la chaîne ni en mode campagne ; l'alerte partielle garde un bandeau discret. La passerelle ajoute au message `alert` des champs facultatifs repris du contrat 3 (`complete`, `immatriculation`, `types`, `id_piste`, `confiance_immatriculation`, `raison`) ; les anciens messages restent acceptés.
+- Simulateur, panneau « Chaîne IA » pour la démo : en haut à gauche, les six étapes de la chaîne pour le navire suivi (détecté, confirmé, type, approche avec la distance jusqu'à l'arrêt, lecture, alerte envoyée), l'étape en cours animée, un abandon dit en une ligne. Visible interface masquée, caché en mode campagne. La passerelle ajoute aux boîtes du message `detections` des champs facultatifs (`id_piste`, `etat`, `images_sures`, `types`, `confiance_type`, `immatriculation`, `lecture`, `essais_ocr`, `cible`, `distance_m`, `distance_arret_m`).
 
 ## 2026-11-27
 
