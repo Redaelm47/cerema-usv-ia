@@ -286,6 +286,28 @@ class TestReprisePiste(unittest.TestCase):
         self.assertEqual(chaine.fiches[2].decision.etat, Etat.ALERTEE)
         self.assertEqual(chaine.journal.lignes[-1]["action"], "reprise_piste")
 
+    def test_meme_immatriculation_revue_plus_tard_pas_de_seconde_alerte(self):
+        # le navire sort de l'image puis revient ailleurs sous un autre numéro : sa plaque est relue
+        reglages = Reglages(seuil_ocr_essai_px=float("inf"))
+        chaine = chaine_factice(reglages, ocr=ExpertOCRFactice(reglages, "GV 123456"))
+        for i in range(8):
+            chaine.pas(observations(i * 0.5, (1, 700.0)))
+        self.assertEqual(len(chaine.alertes), 1)
+        for i in range(8, 20):
+            chaine.pas(observations(10 + i * 0.5, Observation(2, (900.0, 300.0, 700.0, 233.0), 0.8)))
+        self.assertEqual(len(chaine.alertes), 1)
+        self.assertEqual(chaine.fiches[2].decision.etat, Etat.ALERTEE)
+        self.assertIn("alerte_evitee", [l["action"] for l in chaine.journal.lignes])
+
+    def test_meme_immatriculation_resignalee_apres_le_delai(self):
+        reglages = Reglages(seuil_ocr_essai_px=float("inf"), delai_meme_immatriculation_s=5.0)
+        chaine = chaine_factice(reglages, ocr=ExpertOCRFactice(reglages, "GV 123456"))
+        for i in range(8):
+            chaine.pas(observations(i * 0.5, (1, 700.0)))
+        for i in range(8, 20):
+            chaine.pas(observations(10 + i * 0.5, Observation(2, (900.0, 300.0, 700.0, 233.0), 0.8)))
+        self.assertEqual(len(chaine.alertes), 2)
+
     def test_changement_de_numero_pendant_l_approche(self):
         reglages, drone = Reglages(seuil_ocr_essai_px=float("inf")), DroneSimule()
         chaine = Chaine([ExpertTypeFactice(), ExpertOCRFactice(reglages), ExpertApprocheSimulee(drone, reglages)],

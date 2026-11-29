@@ -299,7 +299,19 @@ class Pont:
             etat = f.decision.etat.value if hasattr(f.decision.etat, "value") else str(f.decision.etat)
             if etat not in ("nouvelle", "confirmee"):
                 etiquette += f" · {etat.replace('_', ' ')}"
-            out.append({"bbox": [x, y, x + w, y + h], "label": etiquette, "score": f.suivi.confiance})
+            boite = {"bbox": [x, y, x + w, y + h], "label": etiquette, "score": f.suivi.confiance,
+                     # champs facultatifs pour le panneau « Chaîne IA » du simulateur (de la détection à l'alerte)
+                     "id_piste": f.id_piste, "etat": etat, "images_sures": f.suivi.images_sures,
+                     "images_confirmation": self.reglages.images_confirmation,
+                     "types": list(f.experts.types), "confiance_type": round(f.experts.confiance_type, 2),
+                     "immatriculation": f.experts.immatriculation, "lecture": f.interne.lecture_candidate,
+                     "essais_ocr": f.decision.tentatives.get("ocr", 0) + f.decision.tentatives.get("ocr_precoce", 0),
+                     "cible": self.drone.cible == f.id_piste}
+            if boite["cible"]:
+                distance = getattr(self.drone, "distance_mesuree_m", None) or self.drone.distance_m
+                boite["distance_m"] = None if distance is None else round(float(distance), 1)
+                boite["distance_arret_m"] = round(float(self.drone.distance_arret_m), 1)
+            out.append(boite)
         return {"type": "detections", "boxes": out}
 
     def traduire_messages(self):
@@ -312,7 +324,12 @@ class Pont:
                 else:
                     texte = "Alerte partielle" + (f" · {m['immatriculation']} ?" if m.get("immatriculation") else "")
                 print(f"ALERTE piste {m['id_piste']} : {texte} ({types}) : {m.get('raison')}", flush=True)
-                out.append({"type": "alert", "text": texte, "detail": f"piste {m['id_piste']} · {types} · {m.get('raison')}", "duration_ms": 6000})
+                # champs facultatifs repris du contrat 3 : le simulateur anime l'alerte complète (carte de la plaque
+                # envoyée à la station sol) et garde un bandeau discret pour la partielle
+                out.append({"type": "alert", "text": texte, "detail": f"piste {m['id_piste']} · {types} · {m.get('raison')}", "duration_ms": 6000,
+                            "complete": bool(m.get("complete")), "immatriculation": m.get("immatriculation"),
+                            "confiance_immatriculation": m.get("confiance_immatriculation"), "types": list(m.get("types") or []),
+                            "id_piste": m.get("id_piste"), "raison": m.get("raison")})
             elif m.get("genre") == "decision" and m.get("action") == "approche":
                 out.append({"type": "alert", "text": f"Chaîne IA : approche du navire #{m['id_piste']}", "detail": m.get("raison", ""), "duration_ms": 4000})
         self.sortie.nouveaux.clear()
