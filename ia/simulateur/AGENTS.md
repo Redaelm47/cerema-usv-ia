@@ -65,7 +65,7 @@ Toute évolution du protocole se fait des deux côtés à la fois : `src/bridge/
 | `src/sim/Campagne.js` | mode campagne : épisodes tirés au hasard, temps simulé, état dans `window.campagne` |
 | `bridge/campagne.py`, `bridge/bilan.py` | mesures de chaque épisode contre la vérité terrain, bilan de plusieurs campagnes |
 | `src/bridge/Bridge.js` | client WebSocket, envoi des images, réception des commandes |
-| `src/ui/` | interface (`HUD`), carte plein écran et mini-carte (`MapView`), styles |
+| `src/ui/` | interface (`HUD`, dont la carte de l'alerte complète), panneau « Chaîne IA » (`ChainPanel`), carte plein écran et mini-carte (`MapView`), styles |
 | `public/data/` | relief (`dem_*.bin`, Int16 en décimètres), orthophotos, noms de lieux, métadonnées (`terrain.json`) : produits par `tools/` |
 | `public/models/` | modèles 3D des navires, `models.json` (échelle, ligne de flottaison), `ATTRIBUTION.md` (licences) |
 | `tools/` | chaîne de données : `fetch.py` (téléchargements), `build.py` (relief et images), `places.py`, `labels.py` (noms), `preview.py` (contrôle visuel) ; `geo.py` fixe le repère et les emprises |

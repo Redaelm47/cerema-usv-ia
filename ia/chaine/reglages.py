@@ -40,6 +40,7 @@ class Reglages:
     part_min_vote: float = 0.6          # part minimale du caractère gagnant, à chaque position
     lectures_texte_hors_format: int = 2 # un texte lu autant de fois, sans être une immatriculation, est transmis
     max_textes_alerte: int = 3          # nombre de textes hors format joints à une alerte
+    delai_meme_immatriculation_s: float = 600.0  # sans --reid : immatriculation déjà signalée, pas de nouvelle alerte avant ce délai
 
     # Garde-fous de l'approche
     duree_max_approche_s: float = 120.0
