@@ -46,6 +46,10 @@ class Chaine:
         self.drone = drone
         self.fiches: dict[int, FicheNavire] = {}
         self.alertes: list[dict[str, Any]] = []
+        # Immatriculations envoyées dans une alerte complète, et quand : sans ré-identification, le même navire revu
+        # sous un autre numéro de piste (sorti de l'image puis revenu) n'est pas signalé une seconde fois. Avec, il
+        # l'est, avec le champ deja_vu : la station sol sait que c'est le même, ou qu'il a changé d'apparence.
+        self._signalees: dict[str, float] = {}
         self._dernier_etat: float | None = None
         # Par piste en attente de lecture : l'image la plus nette vue depuis le dernier essai
         # (date, recadrage, avis du filtre qualité).
@@ -272,6 +276,13 @@ class Chaine:
             fiche.experts.immatriculation = fiche.interne.lecture_candidate
             fiche.experts.confiance_immatriculation = fiche.interne.confiance_candidate
         fiche.decision.etat = Etat.ALERTEE
+        plaque = fiche.experts.immatriculation
+        signalee = self._signalees.get(plaque) if plaque else None
+        if self.reid is None and signalee is not None and t - signalee <= self.reglages.delai_meme_immatriculation_s:
+            self._noter(t, fiche, "alerte_evitee", f"{plaque} déjà signalée il y a {t - signalee:.0f} s")
+            return
+        if lue:
+            self._signalees[lue] = t
         deja_vu = self._memoriser(t, fiche, lue)
         alerte = contrats.message_alerte(t, fiche, complete, raison, self._textes_hors_format(fiche),
                                          deja_vu.message() if deja_vu else None)

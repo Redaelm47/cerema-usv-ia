@@ -61,6 +61,7 @@ Règles ajoutées autour de l'arbre :
 - **Essais comptés et espacés** : deux pour le type, six pour l'OCR, 0,4 s entre deux essais du même expert. Sans limite, un navire illisible bloquerait la chaîne ; sans espacement, on relirait la même image.
 - **Type hésitant** : nouvel essai seulement si le navire a grossi de moitié depuis le dernier.
 - **Piste perdue ou fin de mission** : alerte partielle avec ce que l'on sait. Aucune piste confirmée ne reste sans réponse.
+- **Même immatriculation déjà signalée** : sans ré-identification (`--reid`), une immatriculation envoyée dans une alerte complète n'est pas renvoyée pendant 10 minutes (`delai_meme_immatriculation_s`), même par une autre piste : le navire sorti de l'image puis revenu sous un autre numéro n'est signalé qu'une fois (journal : `alerte_evitee`). Avec `--reid`, l'alerte repart avec le champ `deja_vu`, pour que la station sol voie un éventuel changement d'apparence.
 - **Une seule approche à la fois** : les autres navires attendent, mais peuvent être lus s'ils sont assez gros.
 
 ## Les garde-fous (`garde_fous.py`)
