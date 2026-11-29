@@ -6,7 +6,7 @@ Partie 1 de la chaîne (voir [INTERFACES.md](../INTERFACES.md)) : prend les imag
 python3 -m suivi --video ../data/scene-blender-01.mp4 --sortie runs/suivi.mp4    # sur le Mac
 python3 -m suivi --camera 0 --toutes-classes --duree 20                          # webcam, essai sans navire
 python3 -m suivi --pi --duree 20                                                 # caméra IMX500, sur le Pi
-python3 -m unittest discover -s suivi/tests -t .                                 # 23 tests
+python3 -m unittest discover -s suivi/tests -t .                                 # 27 tests
 ```
 
 | Fichier | Rôle |
@@ -22,7 +22,7 @@ python3 -m unittest discover -s suivi/tests -t .                                
 1. Chaque piste prédit où sa boîte devrait être sur la nouvelle image (position et vitesse).
 2. Les détections sûres (au moins 55 % avec `best4_2`, le seuil optimal de Guillaume sur son jeu de test ; 25 % sans profil) sont associées aux pistes : d'abord celles dont la boîte recouvre la prédiction, ensuite celles qui en sont seulement proches.
 3. Les détections douteuses (entre 5 % et le seuil des détections sûres) ne peuvent que prolonger une piste existante. C'est ce qui garde le numéro d'un navire lointain, que le détecteur voit mal.
-4. Une détection sûre que rien n'explique ouvre une nouvelle piste, sauf si elle est posée sur un navire déjà suivi (le détecteur rend parfois une seconde boîte sur la cabine).
+4. Une détection sûre que rien n'explique ouvre une nouvelle piste, sauf si elle est posée sur un navire déjà suivi (le détecteur rend parfois une seconde boîte sur la cabine), ou si elle couvre plus de 40 % de l'image (`part_image_max_nouvelle`) : gouttes, buée ou éblouissement sur l'objectif. Dans la campagne de nuit du 27/11/2026, ces boîtes sur toute l'image apparaissaient dans 28 % des épisodes de pluie et 24 % des couchers de soleil ; elles déclenchaient des alertes et cachaient les navires visibles dessous. Un vrai navire aussi proche garde sa piste : il a été suivi pendant qu'il grossissait, seule l'ouverture d'une piste est refusée.
 5. Une piste qui n'est plus vue reste en mémoire 4 secondes et reprend son numéro si le navire réapparaît au même endroit, avec à peu près la même taille.
 6. La caméra est à ras de l'eau : son tangage déplace les navires surtout verticalement, de plus que leur hauteur d'une image à l'autre (simulateur : 62 px en médiane contre 6 px horizontalement). L'écart vertical compte donc trois fois moins que l'écart horizontal (`poids_vertical = 0.3`), le recouvrement est mesuré à la même hauteur, et la vitesse verticale d'une boîte n'est pas prolongée (`vitesse_verticale = False`). Sur la démo du simulateur, les changements de numéro sur le chalutier passent de 104 à 16 ; rien ne change sur la vidéo de Dingle ni sur la scène Blender 01. `poids_vertical=1.0, vitesse_verticale=True` redonne l'ancien comportement.
 
