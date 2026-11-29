@@ -1,6 +1,6 @@
 {
   "title": "Démo : patrouille, approche, lecture, alerte",
-  "description": "Le drone patrouille devant Le Dellec ; un petit chalutier breton croise sa route à 160 m",
+  "description": "Le drone patrouille devant Le Dellec, cap au sud ; en virant vers l'ouest, il découvre un petit chalutier breton à 150 m",
   "weather": "Clair",
   "hour": 11,
   "month": 6,
@@ -8,8 +8,8 @@
   "swell": 0.15,
   "auto_traffic": false,
   "drone": {
-    "lat": 48.34770, "lon": -4.56944, "heading_deg": 240, "patrol_kn": 3,
-    "route": [[48.34878, -4.56607], [48.34608, -4.57754], [48.34293, -4.58698], [48.33942, -4.59642],
+    "lat": 48.34770, "lon": -4.56944, "heading_deg": 190, "patrol_kn": 3,
+    "route": [[48.347921, -4.569381], [48.347523, -4.569487], [48.34608, -4.57754], [48.34293, -4.58698], [48.33942, -4.59642],
               [48.33996, -4.58698], [48.34320, -4.57349]],
     "loop": true
   },

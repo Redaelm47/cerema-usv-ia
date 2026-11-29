@@ -9,6 +9,7 @@ Tout ce qui se lit : suivi de l'équipe, livrables, guides.
 | [comptes_rendus/](comptes_rendus) | Comptes rendus de réunion en PDF, le plus récent en tête, et la répartition des tâches en cours |
 | [plan_actions_USV-IA.pdf](plan_actions_USV-IA.pdf) | Atelier 6 de co-développement (05/11/2026) : tableau des tâches, responsables du suivi, points de séance, horaires |
 | [revue_de_projet/](revue_de_projet) | Présentation du 19/10/2026 et tableau de suivi (planning, risques, actions) |
+| [point_tuteur_simulation/](point_tuteur_simulation) | Présentation du 30/11/2026 au Cerema : simulateur, campagne de 100 h simulées, propositions |
 | [CHANGELOG.md](CHANGELOG.md) | Historique des principales évolutions du dépôt |
 
 ## Cadrage
