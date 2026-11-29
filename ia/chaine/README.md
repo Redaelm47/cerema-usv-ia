@@ -17,7 +17,7 @@ python3 -m chaine.outils.telecharger_modeles          # une fois, 100 Mo dans ch
 python3 -m chaine                                     # scénario simulé, experts factices, aucune dépendance
 python3 -m chaine --video ../data/bateau-peche-dingle.webm --largeur-vue 960 --seuil-ocr 200 \
                   --sortie runs/dingle-annotee.mp4    # vidéo, vrais experts
-python3 -m unittest discover -s chaine/tests -t .     # 133 tests
+python3 -m unittest discover -s chaine/tests -t .     # 220 tests
 ```
 
 Chaque lancement écrit le journal des décisions dans `runs/journal.jsonl` et les messages du contrat 3 dans `runs/messages.jsonl` (dossier non versionné). Options utiles :
@@ -63,7 +63,7 @@ Un seul expert est lancé par image. Tous ont la même interface : `nom` et `lan
 
 | Expert | Fichier | Ce qu'il fait |
 |---|---|---|
-| Filtre qualité | `experts/qualite.py` | Variance du laplacien et contraste du recadrage, sans réseau. Passe avant les experts type et OCR ; cinq rejets d'affilée comptent pour une tentative ratée. |
+| Filtre qualité | `experts/qualite.py` | Variance du laplacien et contraste du recadrage, sans réseau. Passe avant les experts type et OCR ; cinq rejets d'affilée comptent pour une tentative ratée (pour le type, sur un budget à part des avis de l'expert). |
 | Type | `experts/type.py` | DINOv2 ViT-S/14 figé (ONNX ; DINOv3 en option), tête linéaire, prédiction conforme : un type s'il est sûr, plusieurs s'il hésite. Moyenne sur les essais de la même piste. Types : cargo, ferry, peche, pneumatique, vedette, voilier, et une classe `pas_navire` (vague, reflet, côte) : ce n'est pas un navire quand elle reste seule dans l'ensemble. |
 | OCR | `experts/ocr.py`, `experts/immatriculation.py` | Localisation puis lecture du texte (PaddleOCR mobile en ONNX, traitements réécrits en NumPy et OpenCV). Contrôle du format français (deux lettres de quartier, six chiffres, confusions O/0, I/1... corrigées selon la position). Vote caractère par caractère : il faut deux lectures identiques sur deux images. |
 | Approche simulée | `experts/approche.py` | Cap et distance estimés depuis la boîte (sténopé, longueur supposée selon le type), consigne à un drone simulé qui avance, s'arrête à la distance de sécurité et consomme sa batterie. |

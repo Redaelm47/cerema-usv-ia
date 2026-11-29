@@ -6,7 +6,7 @@ import time
 from typing import TYPE_CHECKING, Any, Iterable, Protocol
 
 from . import contrats
-from .decideur import Action, actualiser_etat, decider
+from .decideur import TYPE_IMAGE_REJETEE, Action, actualiser_etat, decider
 from .experts.base import Expert, Image, Resultat, recadrer
 from .fiche import Boite, Etat, FicheNavire, Observation
 from .indices import Mesure, estimer_mesure
@@ -188,7 +188,9 @@ class Chaine:
                 interne.rejets_qualite[nom] = interne.rejets_qualite.get(nom, 0) + 1
                 if interne.rejets_qualite[nom] >= self.reglages.max_rejets_qualite:
                     interne.rejets_qualite[nom] = 0
-                    self._compter_tentative(fiche, nom)
+                    # Pour le type, les images rejetées ont leur propre budget : elles ne prennent pas la place d'un
+                    # avis de l'expert, sinon les deux avis « pas un navire » qui écartent une piste n'arrivent jamais.
+                    self._compter_tentative(fiche, TYPE_IMAGE_REJETEE if nom == "type" else nom)
                 self._noter(t, fiche, "filtre_qualite", f"{qualite.valeurs.get('raison')} (avant {action.value})",
                             reussi=False, details=qualite.valeurs)
                 return False
@@ -258,7 +260,7 @@ class Chaine:
         if nom == "ocr" and fiche.largeur_px < self.reglages.seuil_ocr_px:
             nom = "ocr_precoce"  # budget à part, voir Reglages.max_essais_ocr_precoces
         fiche.decision.tentatives[nom] = fiche.decision.tentatives.get(nom, 0) + 1
-        if nom == "type":
+        if nom in ("type", TYPE_IMAGE_REJETEE):
             fiche.interne.largeur_dernier_type = fiche.largeur_px
 
     # Alertes et messages

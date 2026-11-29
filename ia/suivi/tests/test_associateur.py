@@ -125,6 +125,43 @@ class TestAssociateur(unittest.TestCase):
         self.assertAlmostEqual(part_couverte((0, 0, 10, 10), (2, 2, 4, 4)), 0.16)
 
 
+class TestBoitesGeantes(unittest.TestCase):
+    """Boîte sur presque toute l'image (gouttes, éblouissement) : campagne du 27/11/2026."""
+    IMAGE = (2028, 1520)
+
+    def test_une_boite_geante_soudaine_n_ouvre_pas_de_piste(self):
+        geante = boite(1014, 760, l=2000, h=1300)
+        a = Associateur()
+        self.assertTrue(all(a.mettre_a_jour([geante], i / 5, self.IMAGE) == [] for i in range(20)))
+        self.assertEqual(numeros(Associateur().mettre_a_jour([geante], 0.0)), [1])  # sans taille d'image : comme avant
+
+    def test_un_navire_tout_proche_suivi_en_grossissant_garde_son_numero(self):
+        a = Associateur()
+        ids, largeur, plus_grande = set(), 300.0, 0.0
+        for i in range(40):
+            largeur = min(largeur * 1.08, 2000.0)
+            pistes = a.mettre_a_jour([boite(1014, 760, l=largeur, h=0.5 * largeur)], i / 5, self.IMAGE)
+            ids |= set(numeros(pistes))
+            plus_grande = max(plus_grande, largeur * 0.5 * largeur / (2028 * 1520))
+        self.assertEqual(ids, {1})
+        self.assertEqual(numeros(pistes), [1])
+        self.assertGreater(plus_grande, 0.6)
+
+    def test_une_boite_geante_ne_cache_pas_un_navire(self):
+        a = Associateur()
+        for i in range(10):
+            pistes = a.mettre_a_jour([boite(1014, 760, l=2000, h=1300, confiance=0.9),
+                                      boite(600, 700, l=120, h=40, confiance=0.7)], i / 5, self.IMAGE)
+        self.assertEqual(numeros(pistes), [1])
+        self.assertEqual(pistes[0].boite[2], 120)
+
+    def test_le_suivi_donne_la_taille_de_l_image(self):
+        class Image:
+            shape = (1520, 2028, 3)
+        message = Suivi(None, associateur=Associateur()).pas(0.0, Image(), [boite(1014, 760, l=2000, h=1300)])
+        self.assertEqual(message["pistes"], [])
+
+
 class TestContrat1(unittest.TestCase):
     def test_format_du_message(self):
         a = Associateur()
