@@ -42,3 +42,6 @@ ia/chaine/modeles/dinov3_vits16
 
 # Résultat rapatrié du Pi par ia/raspberry_pi/run_program_on_pi.py (exemple gardé dans ia/raspberry_pi/)
 /detections.json
+
+# Lanceur de la démo (ia/simulateur/demo/) : journaux, captures, paquets locaux
+.lanceur/

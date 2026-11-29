@@ -1,0 +1,883 @@
+détecteur : best4_2 sur cuda:0 (classes [0]), détection sûre à 55%, experts après 5 détections sûres d'affilée
+chaîne IA prête, en attente du simulateur sur ws://127.0.0.1:48031
+simulateur connecté (campagne)
+image 2028x1520, champ horizontal 64°, seuil OCR 300 px
+épisode 0 (Couchant, Sainte-Anne) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 118 s
+épisode 1 (Coup de vent, Rade centre) : 0/2 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+ALERTE piste 2 : Alerte partielle (pneumatique, peche) : immatriculation illisible
+épisode 2 (Couvert, Goulet sud) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 68 s
+ALERTE piste 1 : Alerte partielle (peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 2 : Alerte partielle (cargo, peche) : immatriculation illisible
+épisode 3 (Couvert, Le Dellec) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+épisode 4 (Couchant, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 71 s
+épisode 5 (Brume, Goulet sud) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 56 s
+épisode 6 (Brume, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 58 s
+ALERTE piste 1 : Alerte partielle (type inconnu) : immatriculation illisible malgré l'approche
+fin d'approche : reprise de la route
+ALERTE piste 4 : Alerte partielle (type inconnu) : immatriculation illisible
+épisode 7 (Brume, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 56 s
+ALERTE piste 3 : Alerte partielle (ferry, vedette) : immatriculation illisible
+ALERTE piste 1 : Alerte partielle (ferry) : piste perdue
+ALERTE piste 4 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 5 : Alerte partielle (ferry) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 11 : Alerte partielle (ferry) : piste perdue
+ALERTE piste 14 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 8 : Alerte partielle (ferry) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 19 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+épisode 8 (Nuageux, Rade centre) : 2/2 navires détectés, 0/0 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 74 s
+épisode 9 (Brume, Sainte-Anne) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+ALERTE piste 7 : Alerte partielle (type inconnu) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 8 : Alerte partielle (type inconnu) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 12 : Alerte partielle (type inconnu) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 18 : Alerte partielle (type inconnu) : fin de la mission
+épisode 10 (Grain, Goulet sud) : 1/2 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 11 (Grain, Rade centre) : 0/2 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+épisode 12 (Nuageux, Le Dellec) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+épisode 13 (Nuageux, Rade centre) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 60 s
+épisode 14 (Coup de vent, Entrée du Goulet) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 72 s
+épisode 15 (Grain, Sainte-Anne) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 16 (Brume, Sainte-Anne) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 54 s
+épisode 17 (Grain, Entrée du Goulet) : 0/3 navires détectés, 0/3 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+ALERTE piste 3 : Alerte partielle (ferry, vedette) : piste perdue
+ALERTE piste 6 : Alerte partielle (ferry) : piste perdue
+ALERTE piste 2 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 7 : Alerte partielle (ferry) : piste perdue
+ALERTE piste 8 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 10 : Alerte partielle (vedette, ferry, cargo, voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 13 : Alerte partielle (ferry, cargo) : piste perdue
+fin d'approche : reprise de la route
+épisode 18 (Couchant, Le Dellec) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+épisode 19 (Nuageux, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 60 s
+ALERTE piste 1 : Alerte partielle (vedette, ferry, peche) : immatriculation illisible
+ALERTE piste 2 : Alerte partielle (vedette, ferry, peche) : immatriculation illisible
+ALERTE piste 5 : Alerte partielle (vedette, ferry, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 7 : Alerte partielle (ferry, vedette, peche) : immatriculation illisible malgré l'approche
+fin d'approche : reprise de la route
+épisode 20 (Nuageux, Le Dellec) : 2/2 navires détectés, 0/2 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+épisode 21 (Nuageux, Rade centre) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+épisode 22 (Clair, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+ALERTE piste 1 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+épisode 23 (Brume, Rade centre) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 54 s
+ALERTE piste 2 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 5 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 3 : Alerte partielle (voilier) : piste perdue
+ALERTE piste 7 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 12 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 15 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 18 : Alerte partielle (voilier) : piste perdue
+épisode 24 (Couvert, Rade centre) : 2/3 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 77 s
+ALERTE piste 2 : Alerte partielle (peche, ferry, vedette, cargo) : immatriculation illisible
+ALERTE piste 1 : Alerte partielle (peche, vedette, ferry, cargo, voilier) : immatriculation illisible
+ALERTE piste 7 : Alerte partielle (peche, pneumatique, ferry) : immatriculation illisible
+ALERTE piste 5 : Alerte partielle (peche, cargo, ferry, vedette) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 8 : Alerte partielle (peche, vedette, ferry, pneumatique) : immatriculation illisible
+épisode 25 (Coup de vent, Rade centre) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 86 s
+ALERTE piste 2 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 8 : Alerte complète · LS 692599 (peche) : immatriculation lue
+ALERTE piste 6 : Alerte partielle (peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 10 : Alerte complète · LS 692599 (peche) : immatriculation lue
+ALERTE piste 7 : Alerte partielle (peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 20 : Alerte partielle (ferry, cargo, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 16 : Alerte partielle (ferry, peche, vedette, voilier) : piste perdue
+fin d'approche : reprise de la route
+épisode 26 (Couchant, Le Dellec) : 2/3 navires détectés, 1/2 plaques lues, 3 alerte(s) sur hallucination, 180 s simulées en 71 s
+épisode 27 (Nuageux, Goulet sud) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 68 s
+épisode 28 (Clair, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 58 s
+épisode 29 (Couvert, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 67 s
+épisode 30 (Coup de vent, Le Dellec) : 0/2 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 67 s
+épisode 31 (Couchant, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+épisode 32 (Pluie, Entrée du Goulet) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 60 s
+épisode 33 (Couchant, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 34 (Couvert, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+épisode 35 (Pluie, Sainte-Anne) : 1/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+épisode 36 (Pluie, Le Dellec) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 60 s
+épisode 37 (Nuageux, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+ALERTE piste 1 : Alerte partielle (type inconnu) : immatriculation illisible malgré l'approche
+fin d'approche : reprise de la route
+épisode 38 (Brume, Goulet sud) : 1/2 navires détectés, 0/2 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 58 s
+épisode 39 (Brume, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+ALERTE piste 1 : Alerte partielle (ferry, cargo) : immatriculation illisible
+ALERTE piste 2 : Alerte partielle (peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 4 : Alerte partielle (ferry) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+épisode 40 (Couvert, Goulet sud) : 2/3 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+épisode 41 (Nuageux, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 69 s
+ALERTE piste 4 : Alerte partielle · LS 932195 ? (ferry, peche, pneumatique) : immatriculation illisible
+épisode 42 (Nuageux, Sainte-Anne) : 1/1 navires détectés, 1/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 43 (Nuageux, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+ALERTE piste 1 : Alerte partielle (cargo, peche, voilier) : immatriculation illisible
+épisode 44 (Clair, Entrée du Goulet) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 69 s
+épisode 45 (Pluie, Le Dellec) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 60 s
+épisode 46 (Couchant, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 116 s
+épisode 47 (Pluie, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+épisode 48 (Clair, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 60 s
+épisode 49 (Couchant, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 126 s
+épisode 50 (Couchant, Goulet sud) : 0/3 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 89 s
+épisode 51 (Grain, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 52 (Nuageux, Goulet sud) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+épisode 53 (Nuageux, Le Dellec) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 54 (Brume, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 55 (Clair, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+ALERTE piste 7 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 12 : Alerte partielle (type inconnu) : piste perdue
+fin d'approche : reprise de la route
+épisode 56 (Brume, Rade centre) : 1/2 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 57 s
+épisode 57 (Coup de vent, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 68 s
+épisode 58 (Grain, Rade centre) : 1/2 navires détectés, 0/2 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+épisode 59 (Pluie, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+épisode 60 (Couvert, Goulet sud) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 61 (Coup de vent, Rade centre) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 69 s
+épisode 62 (Clair, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 63 (Couvert, Le Dellec) : 0/2 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+épisode 64 (Grain, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 65 (Couvert, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+ALERTE piste 8 : Alerte partielle (type inconnu) : piste perdue
+fin d'approche : reprise de la route
+épisode 66 (Clair, Le Dellec) : 1/3 navires détectés, 0/0 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 68 s
+ALERTE piste 1 : Alerte partielle (type inconnu) : immatriculation illisible
+ALERTE piste 2 : Alerte partielle (type inconnu) : fin de la mission
+épisode 67 (Brume, Sainte-Anne) : 2/2 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 59 s
+épisode 68 (Brume, Entrée du Goulet) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 57 s
+épisode 69 (Clair, Entrée du Goulet) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 69 s
+épisode 70 (Nuageux, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+épisode 71 (Nuageux, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+ALERTE piste 1 : Alerte partielle (cargo) : immatriculation illisible
+ALERTE piste 6 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 18 : Alerte partielle (cargo, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 21 : Alerte partielle (cargo, ferry) : piste perdue
+fin d'approche : reprise de la route
+épisode 72 (Nuageux, Le Dellec) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 67 s
+ALERTE piste 2 : Alerte partielle (peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 6 : Alerte complète · CM 247438 (peche) : immatriculation lue
+ALERTE piste 20 : Alerte complète · CM 247438 (peche, cargo) : immatriculation lue
+fin d'approche : reprise de la route
+épisode 73 (Couchant, Entrée du Goulet) : 1/1 navires détectés, 1/1 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 68 s
+ALERTE piste 3 : Alerte partielle (vedette, cargo, ferry, peche) : immatriculation illisible
+ALERTE piste 2 : Alerte partielle (vedette) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 7 : Alerte partielle (cargo, vedette, ferry, peche) : piste perdue
+ALERTE piste 9 : Alerte partielle (vedette, ferry, cargo, peche) : piste perdue
+ALERTE piste 10 : Alerte partielle (vedette, cargo, ferry, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 12 : Alerte partielle (vedette, ferry, cargo, peche) : immatriculation illisible
+ALERTE piste 11 : Alerte partielle (vedette, ferry, cargo) : piste perdue
+ALERTE piste 16 : Alerte partielle (vedette, ferry, peche, cargo) : immatriculation illisible
+ALERTE piste 15 : Alerte partielle (vedette, peche, cargo, ferry) : piste perdue
+ALERTE piste 20 : Alerte partielle (vedette, peche, cargo, ferry) : piste perdue
+ALERTE piste 21 : Alerte partielle (vedette, peche, ferry) : piste perdue
+ALERTE piste 18 : Alerte partielle (vedette, ferry, cargo, peche) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 23 : Alerte partielle (ferry, peche, cargo, vedette) : immatriculation illisible
+épisode 74 (Couvert, Rade centre) : 1/3 navires détectés, 0/2 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 84 s
+épisode 75 (Nuageux, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+épisode 76 (Clair, Goulet sud) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+ALERTE piste 1 : Alerte partielle (type inconnu) : immatriculation illisible
+ALERTE piste 2 : Alerte partielle (peche, cargo, vedette, ferry) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 9 : Alerte partielle (peche, ferry, vedette) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 10 : Alerte partielle (peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 14 : Alerte partielle (peche, ferry) : piste perdue
+ALERTE piste 12 : Alerte partielle (peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 13 : Alerte partielle (ferry, peche, cargo) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 18 : Alerte partielle (type inconnu) : immatriculation illisible
+épisode 77 (Clair, Entrée du Goulet) : 1/1 navires détectés, 0/1 plaques lues, 3 alerte(s) sur hallucination, 180 s simulées en 74 s
+épisode 78 (Couvert, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 59 s
+ALERTE piste 2 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 8 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+épisode 79 (Clair, Rade centre) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 80 (Pluie, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 60 s
+ALERTE piste 2 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 7 : Alerte partielle (cargo, ferry, voilier) : piste perdue
+épisode 81 (Couchant, Rade centre) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 75 s
+ALERTE piste 5 : Alerte partielle (peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 7 : Alerte partielle (ferry, peche, cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 21 : Alerte partielle (peche) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 36 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 30 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 40 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+épisode 82 (Nuageux, Sainte-Anne) : 2/2 navires détectés, 0/1 plaques lues, 4 alerte(s) sur hallucination, 180 s simulées en 69 s
+épisode 83 (Clair, Sainte-Anne) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 84 (Clair, Sainte-Anne) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 59 s
+ALERTE piste 18 : Alerte partielle (ferry, vedette) : piste perdue
+fin d'approche : reprise de la route
+épisode 85 (Clair, Goulet sud) : 1/3 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 67 s
+ALERTE piste 1 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+épisode 86 (Clair, Rade centre) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+ALERTE piste 1 : Alerte partielle (vedette, peche, ferry) : immatriculation illisible
+ALERTE piste 2 : Alerte partielle (peche, ferry, vedette) : immatriculation illisible
+ALERTE piste 3 : Alerte partielle (peche, ferry, vedette) : immatriculation illisible
+épisode 87 (Clair, Entrée du Goulet) : 1/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 77 s
+épisode 88 (Nuageux, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 60 s
+épisode 89 (Pluie, Sainte-Anne) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 69 s
+épisode 90 (Nuageux, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 60 s
+ALERTE piste 1 : Alerte partielle (cargo) : immatriculation illisible
+épisode 91 (Clair, Rade centre) : 1/2 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 92 (Nuageux, Sainte-Anne) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+ALERTE piste 1 : Alerte partielle (cargo) : immatriculation illisible
+épisode 93 (Couchant, Le Dellec) : 1/1 navires détectés, 0/0 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 67 s
+épisode 94 (Clair, Entrée du Goulet) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 95 (Clair, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+ALERTE piste 1 : Alerte partielle (type inconnu) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 7 : Alerte partielle (type inconnu) : immatriculation illisible
+épisode 96 (Brume, Sainte-Anne) : 0/1 navires détectés, 0/0 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 61 s
+épisode 97 (Brume, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 56 s
+épisode 98 (Clair, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 68 s
+épisode 99 (Brume, Entrée du Goulet) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 56 s
+épisode 100 (Couchant, Entrée du Goulet) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+ALERTE piste 3 : Alerte partielle (type inconnu) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 4 : Alerte partielle (type inconnu) : immatriculation illisible
+ALERTE piste 2 : Alerte partielle (type inconnu) : distance minimale atteinte sans pouvoir lire
+fin d'approche : reprise de la route
+épisode 101 (Brume, Goulet sud) : 2/2 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 57 s
+ALERTE piste 2 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 9 : Alerte partielle (voilier) : piste perdue
+épisode 102 (Clair, Sainte-Anne) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+épisode 103 (Brume, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 55 s
+épisode 104 (Clair, Le Dellec) : 0/2 navires détectés, 0/2 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 79 s
+épisode 105 (Grain, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+épisode 106 (Couvert, Rade centre) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+ALERTE piste 1 : Alerte partielle (peche, ferry, vedette, cargo) : immatriculation illisible
+ALERTE piste 5 : Alerte partielle (ferry, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 7 : Alerte partielle (ferry, peche, vedette) : immatriculation illisible
+ALERTE piste 9 : Alerte partielle (ferry, peche, vedette) : immatriculation illisible
+épisode 107 (Clair, Le Dellec) : 1/3 navires détectés, 0/2 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+ALERTE piste 1 : Alerte partielle (cargo, ferry, voilier) : immatriculation illisible
+épisode 108 (Couchant, Le Dellec) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+ALERTE piste 4 : Alerte partielle (voilier) : piste perdue
+ALERTE piste 2 : Alerte partielle (voilier) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 6 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+épisode 109 (Coup de vent, Sainte-Anne) : 1/1 navires détectés, 0/0 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 83 s
+épisode 110 (Coup de vent, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 75 s
+épisode 111 (Couvert, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+épisode 112 (Nuageux, Le Dellec) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+épisode 113 (Coup de vent, Goulet sud) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 71 s
+épisode 114 (Coup de vent, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 67 s
+épisode 115 (Pluie, Entrée du Goulet) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 67 s
+épisode 116 (Pluie, Le Dellec) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+ALERTE piste 1 : Alerte partielle (pneumatique, peche, cargo, voilier) : immatriculation illisible
+ALERTE piste 8 : Alerte partielle (cargo, peche) : immatriculation illisible
+ALERTE piste 5 : Alerte partielle (peche, cargo, pneumatique) : piste perdue
+fin d'approche : reprise de la route
+épisode 117 (Pluie, Rade centre) : 1/2 navires détectés, 0/1 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 72 s
+épisode 118 (Couvert, Rade centre) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+ALERTE piste 9 : Alerte partielle (cargo) : piste perdue
+ALERTE piste 13 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 16 : Alerte partielle (cargo) : piste perdue
+épisode 119 (Couvert, Rade centre) : 1/2 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 68 s
+épisode 120 (Pluie, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 121 (Couchant, Sainte-Anne) : 0/3 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 67 s
+épisode 122 (Nuageux, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 68 s
+épisode 123 (Pluie, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 59 s
+épisode 124 (Couchant, Sainte-Anne) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 125 (Brume, Rade centre) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 56 s
+épisode 126 (Couchant, Sainte-Anne) : 0/3 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 113 s
+épisode 127 (Clair, Goulet sud) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 75 s
+épisode 128 (Coup de vent, Sainte-Anne) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+ALERTE piste 14 : Alerte partielle (vedette, peche, pneumatique) : immatriculation illisible malgré l'approche
+fin d'approche : reprise de la route
+épisode 129 (Nuageux, Sainte-Anne) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+ALERTE piste 9 : Alerte partielle (type inconnu) : piste perdue
+fin d'approche : reprise de la route
+épisode 130 (Nuageux, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 60 s
+épisode 131 (Clair, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+ALERTE piste 1 : Alerte partielle (type inconnu) : immatriculation illisible
+épisode 132 (Brume, Rade centre) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 58 s
+épisode 133 (Nuageux, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 134 (Couvert, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 135 (Nuageux, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+épisode 136 (Grain, Le Dellec) : 0/2 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+épisode 137 (Clair, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+épisode 138 (Couvert, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 139 (Nuageux, Entrée du Goulet) : 0/2 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 69 s
+ALERTE piste 1 : Alerte partielle (peche) : piste perdue
+ALERTE piste 4 : Alerte partielle (voilier) : immatriculation illisible
+épisode 140 (Pluie, Sainte-Anne) : 1/3 navires détectés, 0/2 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 76 s
+ALERTE piste 11 : Alerte partielle (type inconnu) : piste perdue
+fin d'approche : reprise de la route
+épisode 141 (Brume, Goulet sud) : 1/3 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 57 s
+épisode 142 (Grain, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+épisode 143 (Nuageux, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 144 (Nuageux, Entrée du Goulet) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+épisode 145 (Pluie, Le Dellec) : 0/2 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+épisode 146 (Clair, Sainte-Anne) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+épisode 147 (Clair, Rade centre) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+ALERTE piste 1 : Alerte partielle (voilier) : immatriculation illisible
+épisode 148 (Pluie, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 68 s
+épisode 149 (Coup de vent, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+ALERTE piste 37 : Alerte partielle (voilier) : immatriculation illisible
+ALERTE piste 33 : Alerte partielle (voilier, cargo) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 45 : Alerte partielle (voilier, cargo) : immatriculation illisible
+ALERTE piste 44 : Alerte partielle (voilier, cargo) : piste perdue
+épisode 150 (Nuageux, Goulet sud) : 1/1 navires détectés, 0/1 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 73 s
+épisode 151 (Brume, Rade centre) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 56 s
+ALERTE piste 1 : Alerte partielle (ferry) : immatriculation illisible
+ALERTE piste 2 : Alerte partielle (ferry, vedette) : piste perdue
+épisode 152 (Couchant, Le Dellec) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+épisode 153 (Brume, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 58 s
+épisode 154 (Couvert, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 60 s
+ALERTE piste 1 : Alerte partielle (peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 3 : Alerte partielle (ferry, peche, pneumatique) : piste perdue
+ALERTE piste 6 : Alerte partielle (peche) : piste perdue
+fin d'approche : reprise de la route
+épisode 155 (Clair, Le Dellec) : 1/1 navires détectés, 0/1 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 69 s
+épisode 156 (Pluie, Goulet sud) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+ALERTE piste 1 : Alerte partielle (pneumatique) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 5 : Alerte partielle (vedette, ferry, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 9 : Alerte partielle (vedette) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 15 : Alerte partielle (vedette, ferry, cargo, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 13 : Alerte partielle (peche, vedette) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 6 : Alerte partielle (peche, vedette) : piste perdue
+fin d'approche : reprise de la route
+épisode 157 (Coup de vent, Rade centre) : 2/3 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 79 s
+épisode 158 (Nuageux, Goulet sud) : 0/2 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 78 s
+épisode 159 (Pluie, Rade centre) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+ALERTE piste 1 : Alerte partielle (cargo, peche) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 7 : Alerte partielle (cargo, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 10 : Alerte partielle (cargo) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 16 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 20 : Alerte partielle (cargo, peche) : piste perdue
+épisode 160 (Nuageux, Rade centre) : 3/3 navires détectés, 0/1 plaques lues, 4 alerte(s) sur hallucination, 180 s simulées en 72 s
+épisode 161 (Pluie, Sainte-Anne) : 1/3 navires détectés, 0/2 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+ALERTE piste 3 : Alerte partielle (cargo) : piste perdue
+ALERTE piste 1 : Alerte partielle (cargo, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 4 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 9 : Alerte partielle (cargo, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 10 : Alerte partielle (cargo, ferry, pneumatique) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 13 : Alerte partielle (cargo, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 12 : Alerte partielle (cargo, ferry, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 14 : Alerte partielle (pneumatique, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 15 : Alerte partielle (cargo, pneumatique, peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 17 : Alerte partielle (pneumatique, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 18 : Alerte partielle (peche, cargo, ferry, pneumatique) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 20 : Alerte partielle (pneumatique, peche, ferry) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 22 : Alerte partielle (peche, pneumatique, vedette) : fin de la mission
+épisode 162 (Brume, Entrée du Goulet) : 1/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 68 s
+épisode 163 (Brume, Le Dellec) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 164 (Nuageux, Le Dellec) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 68 s
+ALERTE piste 1 : Alerte partielle (type inconnu) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+épisode 165 (Nuageux, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 64 s
+ALERTE piste 1 : Alerte partielle (peche, ferry) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 6 : Alerte partielle (ferry, peche) : piste perdue
+ALERTE piste 11 : Alerte partielle (peche, ferry, cargo) : piste perdue
+ALERTE piste 4 : Alerte partielle (peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 9 : Alerte partielle (peche) : piste perdue
+ALERTE piste 19 : Alerte complète · CM 972992 (peche, ferry) : immatriculation lue
+ALERTE piste 21 : Alerte complète · CM 972992 (peche) : immatriculation lue
+ALERTE piste 15 : Alerte partielle (peche) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+épisode 166 (Nuageux, Entrée du Goulet) : 2/2 navires détectés, 1/1 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 72 s
+épisode 167 (Brume, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 55 s
+épisode 168 (Grain, Le Dellec) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+épisode 169 (Brume, Goulet sud) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 56 s
+épisode 170 (Nuageux, Le Dellec) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+épisode 171 (Pluie, Le Dellec) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+ALERTE piste 2 : Alerte partielle (type inconnu) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+épisode 172 (Clair, Le Dellec) : 0/1 navires détectés, 0/0 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 66 s
+ALERTE piste 1 : Alerte partielle (type inconnu) : immatriculation illisible
+épisode 173 (Pluie, Rade centre) : 1/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+ALERTE piste 3 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 5 : Alerte partielle (ferry) : immatriculation illisible
+ALERTE piste 6 : Alerte partielle (ferry) : immatriculation illisible
+ALERTE piste 1 : Alerte partielle (ferry) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 7 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 8 : Alerte partielle (ferry, vedette) : piste perdue
+ALERTE piste 13 : Alerte partielle (ferry, cargo) : piste perdue
+épisode 174 (Nuageux, Rade centre) : 1/1 navires détectés, 0/0 plaques lues, 3 alerte(s) sur hallucination, 180 s simulées en 73 s
+ALERTE piste 3 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 1 : Alerte partielle (cargo) : piste perdue
+ALERTE piste 4 : Alerte partielle (cargo) : immatriculation illisible
+ALERTE piste 6 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 11 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 12 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 13 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 16 : Alerte partielle (cargo) : piste perdue
+ALERTE piste 23 : Alerte partielle (cargo) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 30 : Alerte partielle (cargo, ferry) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 40 : Alerte partielle (cargo) : fin de la mission
+épisode 175 (Clair, Goulet sud) : 1/1 navires détectés, 0/0 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 74 s
+ALERTE piste 10 : Alerte partielle (peche) : distance minimale atteinte sans pouvoir lire
+fin d'approche : reprise de la route
+ALERTE piste 13 : Alerte complète · DZ 548279 (peche) : immatriculation lue
+ALERTE piste 19 : Alerte partielle (vedette, ferry, cargo, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 15 : Alerte partielle (vedette, ferry, cargo, peche) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 25 : Alerte partielle (vedette, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 27 : Alerte partielle (vedette, ferry, peche, cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 34 : Alerte partielle (vedette, ferry, cargo, peche) : fin de la mission
+ALERTE piste 36 : Alerte partielle (ferry, cargo, vedette, peche) : fin de la mission
+épisode 176 (Coup de vent, Goulet sud) : 2/2 navires détectés, 1/2 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 81 s
+ALERTE piste 2 : Alerte partielle (voilier) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 5 : Alerte partielle (voilier) : piste perdue
+ALERTE piste 4 : Alerte partielle (voilier) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+épisode 177 (Nuageux, Entrée du Goulet) : 1/1 navires détectés, 0/0 plaques lues, 3 alerte(s) sur hallucination, 180 s simulées en 66 s
+épisode 178 (Couchant, Rade centre) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 112 s
+ALERTE piste 1 : Alerte partielle (type inconnu) : immatriculation illisible
+épisode 179 (Brume, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 55 s
+épisode 180 (Nuageux, Entrée du Goulet) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+ALERTE piste 1 : Alerte complète · BK 189621 (type inconnu) : immatriculation lue
+ALERTE piste 2 : Alerte partielle (peche) : piste perdue
+ALERTE piste 3 : Alerte partielle (peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 6 : Alerte partielle · CM 374693 ? (peche, ferry) : piste perdue
+ALERTE piste 9 : Alerte partielle (voilier, ferry) : immatriculation illisible
+épisode 181 (Brume, Entrée du Goulet) : 3/3 navires détectés, 1/3 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+épisode 182 (Brume, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 58 s
+épisode 183 (Pluie, Entrée du Goulet) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+ALERTE piste 1 : Alerte partielle (cargo, peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 3 : Alerte partielle (peche, ferry) : piste perdue
+ALERTE piste 2 : Alerte partielle (ferry, peche, cargo, pneumatique) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+épisode 184 (Brume, Entrée du Goulet) : 1/3 navires détectés, 0/2 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 60 s
+ALERTE piste 1 : Alerte partielle (ferry, vedette) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+épisode 185 (Coup de vent, Goulet sud) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 68 s
+ALERTE piste 2 : Alerte partielle (cargo, peche) : immatriculation illisible
+ALERTE piste 1 : Alerte partielle (cargo, peche) : immatriculation illisible
+ALERTE piste 3 : Alerte partielle (peche, cargo, voilier, ferry) : immatriculation illisible
+ALERTE piste 4 : Alerte partielle (peche, cargo) : immatriculation illisible
+ALERTE piste 7 : Alerte partielle (cargo, peche, pneumatique, ferry) : piste perdue
+ALERTE piste 5 : Alerte partielle (cargo, ferry) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+épisode 186 (Pluie, Rade centre) : 1/1 navires détectés, 0/0 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 79 s
+épisode 187 (Pluie, Sainte-Anne) : 1/2 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+épisode 188 (Coup de vent, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 68 s
+ALERTE piste 6 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 12 : Alerte partielle (peche, vedette, ferry, cargo) : piste perdue
+ALERTE piste 15 : Alerte partielle (type inconnu) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 17 : Alerte partielle (type inconnu) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 19 : Alerte partielle (type inconnu) : fin de la mission
+épisode 189 (Brume, Rade centre) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 57 s
+épisode 190 (Couvert, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+épisode 191 (Pluie, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+épisode 192 (Brume, Le Dellec) : 1/2 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+épisode 193 (Pluie, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+ALERTE piste 1 : Alerte partielle (vedette) : piste perdue
+ALERTE piste 3 : Alerte partielle (vedette) : piste perdue
+fin d'approche : reprise de la route
+épisode 194 (Brume, Rade centre) : 1/2 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 58 s
+ALERTE piste 1 : Alerte partielle (cargo, ferry, peche) : immatriculation illisible
+ALERTE piste 3 : Alerte partielle (cargo, ferry, peche) : immatriculation illisible
+ALERTE piste 9 : Alerte partielle (voilier) : immatriculation illisible malgré l'approche
+fin d'approche : reprise de la route
+épisode 195 (Nuageux, Rade centre) : 1/1 navires détectés, 0/1 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 70 s
+ALERTE piste 20 : Alerte partielle (vedette) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 24 : Alerte partielle (vedette, ferry, peche, cargo) : piste perdue
+épisode 196 (Clair, Entrée du Goulet) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 69 s
+épisode 197 (Clair, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 59 s
+épisode 198 (Grain, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 199 (Brume, Rade centre) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+épisode 200 (Pluie, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+épisode 201 (Pluie, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+épisode 202 (Pluie, Le Dellec) : 0/2 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+épisode 203 (Grain, Sainte-Anne) : 1/2 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+épisode 204 (Nuageux, Sainte-Anne) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 205 (Clair, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 59 s
+épisode 206 (Grain, Le Dellec) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 207 (Brume, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 57 s
+épisode 208 (Brume, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 56 s
+épisode 209 (Couvert, Entrée du Goulet) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 210 (Couchant, Entrée du Goulet) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+épisode 211 (Nuageux, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 212 (Nuageux, Le Dellec) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+épisode 213 (Pluie, Le Dellec) : 1/2 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 68 s
+épisode 214 (Clair, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+épisode 215 (Couvert, Goulet sud) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 71 s
+épisode 216 (Pluie, Rade centre) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 217 (Clair, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 218 (Grain, Rade centre) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 67 s
+ALERTE piste 1 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 3 : Alerte partielle (voilier) : immatriculation illisible
+ALERTE piste 5 : Alerte partielle (ferry, peche, cargo) : immatriculation illisible
+épisode 219 (Couchant, Entrée du Goulet) : 1/2 navires détectés, 0/0 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 71 s
+épisode 220 (Pluie, Entrée du Goulet) : 0/2 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+épisode 221 (Nuageux, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 68 s
+épisode 222 (Nuageux, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 71 s
+épisode 223 (Pluie, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+ALERTE piste 13 : Alerte partielle (type inconnu) : fin de la mission
+épisode 224 (Nuageux, Rade centre) : 0/3 navires détectés, 0/1 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 225 (Couchant, Goulet sud) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+ALERTE piste 1 : Alerte partielle (ferry) : immatriculation illisible malgré l'approche
+fin d'approche : reprise de la route
+épisode 226 (Nuageux, Sainte-Anne) : 2/3 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+épisode 227 (Nuageux, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+ALERTE piste 4 : Alerte partielle (voilier) : piste perdue
+ALERTE piste 1 : Alerte partielle (voilier) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 7 : Alerte partielle (voilier) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 13 : Alerte partielle (voilier) : immatriculation illisible malgré l'approche
+fin d'approche : reprise de la route
+ALERTE piste 23 : Alerte partielle (peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 26 : Alerte partielle (ferry, peche) : piste perdue
+ALERTE piste 29 : Alerte partielle (ferry, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 30 : Alerte partielle (voilier, peche, ferry) : piste perdue
+ALERTE piste 32 : Alerte complète · GV 414182 (peche, ferry) : immatriculation lue
+fin d'approche : reprise de la route
+ALERTE piste 36 : Alerte partielle (type inconnu) : fin de la mission
+épisode 228 (Clair, Entrée du Goulet) : 3/3 navires détectés, 1/2 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 74 s
+épisode 229 (Clair, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 74 s
+ALERTE piste 3 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 6 : Alerte partielle (cargo) : piste perdue
+ALERTE piste 19 : Alerte partielle (voilier) : fin de la mission
+épisode 230 (Pluie, Entrée du Goulet) : 1/3 navires détectés, 0/1 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 73 s
+ALERTE piste 1 : Alerte partielle (voilier) : immatriculation illisible malgré l'approche
+fin d'approche : reprise de la route
+épisode 231 (Clair, Rade centre) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+épisode 232 (Nuageux, Entrée du Goulet) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+ALERTE piste 1 : Alerte partielle (ferry, cargo) : immatriculation illisible
+ALERTE piste 4 : Alerte partielle (type inconnu) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 6 : Alerte partielle (type inconnu) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+épisode 233 (Clair, Goulet sud) : 1/1 navires détectés, 0/0 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 65 s
+ALERTE piste 1 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 21 : Alerte partielle (cargo) : piste perdue
+ALERTE piste 17 : Alerte partielle (cargo, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 41 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 45 : Alerte partielle (cargo, peche) : piste perdue
+ALERTE piste 42 : Alerte partielle (cargo, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 44 : Alerte partielle (ferry, vedette) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 54 : Alerte partielle (cargo, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 55 : Alerte partielle (cargo, peche, voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 60 : Alerte partielle (cargo) : fin de la mission
+ALERTE piste 62 : Alerte partielle (cargo, peche, voilier) : fin de la mission
+épisode 234 (Clair, Le Dellec) : 2/2 navires détectés, 0/2 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+épisode 235 (Couvert, Goulet sud) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 68 s
+ALERTE piste 7 : Alerte partielle (ferry, peche, cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 11 : Alerte partielle (peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 16 : Alerte partielle (peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 18 : Alerte partielle (peche, ferry) : fin de la mission
+ALERTE piste 22 : Alerte partielle (ferry, peche, pneumatique, cargo) : fin de la mission
+épisode 236 (Coup de vent, Rade centre) : 1/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 72 s
+épisode 237 (Coup de vent, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 74 s
+épisode 238 (Couvert, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+épisode 239 (Couchant, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+ALERTE piste 3 : Alerte partielle (voilier) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 2 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+épisode 240 (Nuageux, Rade centre) : 1/2 navires détectés, 0/1 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 80 s
+épisode 241 (Couchant, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+épisode 242 (Pluie, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 79 s
+épisode 243 (Clair, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+ALERTE piste 1 : Alerte partielle (cargo, pneumatique, ferry) : immatriculation illisible
+ALERTE piste 4 : Alerte partielle (cargo, ferry) : immatriculation illisible
+ALERTE piste 5 : Alerte partielle (ferry, cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 6 : Alerte partielle (cargo, ferry, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 8 : Alerte partielle (cargo, ferry) : piste perdue
+ALERTE piste 9 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 14 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 20 : Alerte partielle (cargo, ferry) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+épisode 244 (Nuageux, Rade centre) : 2/3 navires détectés, 0/1 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 78 s
+épisode 245 (Pluie, Goulet sud) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 246 (Coup de vent, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 68 s
+épisode 247 (Grain, Le Dellec) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+ALERTE piste 1 : Alerte partielle · LO 714848 ? (vedette, ferry, peche) : immatriculation illisible
+ALERTE piste 2 : Alerte partielle (cargo, ferry, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 3 : Alerte partielle (cargo, ferry, peche) : piste perdue
+ALERTE piste 5 : Alerte partielle (cargo, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 10 : Alerte partielle (ferry, cargo, peche) : piste perdue
+ALERTE piste 9 : Alerte partielle (cargo, ferry) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 19 : Alerte partielle (cargo) : piste perdue
+ALERTE piste 22 : Alerte partielle (cargo, peche, ferry) : fin de la mission
+épisode 248 (Nuageux, Entrée du Goulet) : 2/2 navires détectés, 0/1 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 81 s
+épisode 249 (Nuageux, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+épisode 250 (Brume, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 55 s
+ALERTE piste 1 : Alerte partielle (ferry) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+épisode 251 (Couvert, Le Dellec) : 1/1 navires détectés, 0/0 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 63 s
+ALERTE piste 19 : Alerte partielle (type inconnu) : fin de la mission
+épisode 252 (Nuageux, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 253 (Nuageux, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 75 s
+épisode 254 (Grain, Rade centre) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+ALERTE piste 6 : Alerte partielle (type inconnu) : piste perdue
+fin d'approche : reprise de la route
+épisode 255 (Pluie, Entrée du Goulet) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 256 (Couvert, Le Dellec) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+épisode 257 (Nuageux, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 67 s
+épisode 258 (Couvert, Le Dellec) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+ALERTE piste 1 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+épisode 259 (Nuageux, Goulet sud) : 1/3 navires détectés, 0/2 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+épisode 260 (Nuageux, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 67 s
+ALERTE piste 2 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 3 : Alerte partielle (ferry) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 4 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+épisode 261 (Couchant, Sainte-Anne) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 67 s
+épisode 262 (Clair, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+ALERTE piste 1 : Alerte partielle (peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 14 : Alerte partielle (ferry, pneumatique) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 24 : Alerte partielle (ferry, peche, vedette) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 35 : Alerte partielle (vedette, peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+épisode 263 (Couvert, Le Dellec) : 1/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+épisode 264 (Clair, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+ALERTE piste 12 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 17 : Alerte partielle (cargo) : piste perdue
+ALERTE piste 14 : Alerte partielle (voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 27 : Alerte partielle (cargo) : piste perdue
+ALERTE piste 34 : Alerte partielle (voilier) : piste perdue
+ALERTE piste 29 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 44 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 47 : Alerte partielle (cargo) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 50 : Alerte partielle (cargo) : piste perdue
+ALERTE piste 51 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 54 : Alerte partielle (cargo) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 59 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 62 : Alerte partielle (cargo) : piste perdue
+ALERTE piste 55 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 70 : Alerte partielle (cargo) : fin de la mission
+épisode 265 (Nuageux, Entrée du Goulet) : 3/3 navires détectés, 0/0 plaques lues, 4 alerte(s) sur hallucination, 180 s simulées en 76 s
+ALERTE piste 2 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+épisode 266 (Coup de vent, Goulet sud) : 1/1 navires détectés, 0/0 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 69 s
+ALERTE piste 1 : Alerte partielle (cargo, peche) : immatriculation illisible
+ALERTE piste 2 : Alerte partielle (cargo) : piste perdue
+ALERTE piste 5 : Alerte partielle (cargo, peche) : immatriculation illisible
+ALERTE piste 6 : Alerte partielle (cargo) : immatriculation illisible
+ALERTE piste 10 : Alerte partielle (cargo, peche) : immatriculation illisible
+ALERTE piste 12 : Alerte partielle (cargo) : immatriculation illisible
+épisode 267 (Nuageux, Le Dellec) : 1/1 navires détectés, 0/0 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 70 s
+ALERTE piste 31 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 32 : Alerte partielle (ferry) : fin de la mission
+ALERTE piste 34 : Alerte partielle (ferry, vedette) : fin de la mission
+épisode 268 (Nuageux, Le Dellec) : 1/1 navires détectés, 0/0 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 66 s
+épisode 269 (Coup de vent, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 67 s
+épisode 270 (Pluie, Entrée du Goulet) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 271 (Couvert, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+ALERTE piste 11 : Alerte partielle (ferry, vedette) : piste perdue
+ALERTE piste 19 : Alerte partielle (ferry, vedette) : piste perdue
+ALERTE piste 7 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 20 : Alerte partielle (ferry, vedette) : piste perdue
+fin d'approche : reprise de la route
+épisode 272 (Nuageux, Sainte-Anne) : 1/1 navires détectés, 0/0 plaques lues, 2 alerte(s) sur hallucination, 180 s simulées en 70 s
+ALERTE piste 24 : Alerte partielle (cargo) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 28 : Alerte partielle (cargo) : immatriculation illisible malgré l'approche
+fin d'approche : reprise de la route
+ALERTE piste 26 : Alerte partielle (cargo) : piste perdue
+fin d'approche : reprise de la route
+épisode 273 (Nuageux, Sainte-Anne) : 2/3 navires détectés, 0/1 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 69 s
+ALERTE piste 9 : Alerte partielle (vedette) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 11 : Alerte partielle · GV 821189 ? (vedette, peche, ferry) : immatriculation illisible
+ALERTE piste 12 : Alerte partielle · GV 021189 ? (vedette, peche, ferry) : immatriculation illisible
+épisode 274 (Pluie, Sainte-Anne) : 1/2 navires détectés, 0/1 plaques lues, 1 alerte(s) sur hallucination, 180 s simulées en 71 s
+épisode 275 (Coup de vent, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 71 s
+épisode 276 (Coup de vent, Entrée du Goulet) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 69 s
+ALERTE piste 1 : Alerte partielle (type inconnu) : immatriculation illisible
+épisode 277 (Brume, Sainte-Anne) : 1/3 navires détectés, 0/2 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 58 s
+ALERTE piste 1 : Alerte partielle (ferry, cargo, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 3 : Alerte partielle (cargo, ferry, peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 12 : Alerte partielle (ferry, peche, cargo) : piste perdue
+ALERTE piste 5 : Alerte partielle (ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 16 : Alerte partielle (peche, ferry, cargo, vedette) : piste perdue
+ALERTE piste 13 : Alerte partielle (peche, ferry, cargo, vedette) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 19 : Alerte partielle (peche, ferry, vedette) : immatriculation illisible
+ALERTE piste 17 : Alerte partielle (peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 20 : Alerte partielle (peche) : piste perdue
+épisode 278 (Clair, Entrée du Goulet) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 70 s
+épisode 279 (Grain, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 280 (Couchant, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+épisode 281 (Clair, Goulet sud) : 0/2 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+épisode 282 (Pluie, Entrée du Goulet) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 283 (Brume, Sainte-Anne) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 55 s
+épisode 284 (Pluie, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+ALERTE piste 2 : Alerte partielle (cargo, ferry) : le navire s'éloigne plus vite que le drone
+fin d'approche : reprise de la route
+ALERTE piste 4 : Alerte partielle (ferry, vedette) : piste perdue
+fin d'approche : reprise de la route
+épisode 285 (Nuageux, Entrée du Goulet) : 1/2 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+ALERTE piste 6 : Alerte partielle (vedette, ferry, peche) : immatriculation illisible malgré l'approche
+fin d'approche : reprise de la route
+épisode 286 (Clair, Le Dellec) : 1/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 76 s
+épisode 287 (Nuageux, Sainte-Anne) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 288 (Grain, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 289 (Brume, Le Dellec) : 0/3 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 61 s
+ALERTE piste 2 : Alerte partielle (vedette, peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 18 : Alerte partielle (vedette) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 15 : Alerte partielle (vedette, voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 28 : Alerte partielle (peche) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 29 : Alerte partielle (peche, ferry) : immatriculation illisible malgré l'approche
+fin d'approche : reprise de la route
+épisode 290 (Couchant, Goulet sud) : 2/2 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 73 s
+épisode 291 (Coup de vent, Goulet sud) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 72 s
+épisode 292 (Clair, Goulet sud) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 59 s
+ALERTE piste 6 : Alerte partielle (ferry, cargo, peche) : immatriculation illisible
+ALERTE piste 5 : Alerte partielle (ferry, vedette, cargo, voilier) : immatriculation illisible
+épisode 293 (Couvert, Le Dellec) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 72 s
+épisode 294 (Nuageux, Entrée du Goulet) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 60 s
+épisode 295 (Brume, Entrée du Goulet) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 56 s
+épisode 296 (Grain, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 297 (Clair, Rade centre) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+ALERTE piste 6 : Alerte partielle (type inconnu) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 12 : Alerte partielle (type inconnu) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 18 : Alerte partielle (type inconnu) : fin de la mission
+épisode 298 (Nuageux, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 3 alerte(s) sur hallucination, 180 s simulées en 65 s
+épisode 299 (Clair, Entrée du Goulet) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 66 s
+épisode 300 (Grain, Rade centre) : 0/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 64 s
+épisode 301 (Couchant, Rade centre) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 63 s
+épisode 302 (Brume, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+ALERTE piste 4 : Alerte partielle (peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 6 : Alerte partielle (peche) : piste perdue
+ALERTE piste 1 : Alerte partielle (peche, ferry) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 7 : Alerte partielle (peche, vedette, ferry, pneumatique) : immatriculation illisible
+épisode 303 (Clair, Le Dellec) : 1/1 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 77 s
+épisode 304 (Couvert, Goulet sud) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 60 s
+épisode 305 (Brume, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 57 s
+épisode 306 (Pluie, Le Dellec) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 62 s
+épisode 307 (Nuageux, Le Dellec) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 65 s
+épisode 308 (Couvert, Rade centre) : 0/0 navires détectés, 0/0 plaques lues, 0 alerte(s) sur hallucination, 180 s simulées en 60 s
+ALERTE piste 2 : Alerte partielle (peche, cargo, voilier) : piste perdue
+fin d'approche : reprise de la route
+ALERTE piste 4 : Alerte partielle (peche, vedette, voilier, cargo) : piste perdue
+ALERTE piste 6 : Alerte partielle (peche, vedette) : piste perdue
+fin d'approche : reprise de la route

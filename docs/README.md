@@ -29,6 +29,12 @@ Tout ce qui se lit : suivi de l'équipe, livrables, guides.
 | [architecture_vision_embarquee.pdf](architecture_vision_embarquee.pdf) | Architecture proposée : veille, suivi, décideur, experts, fiche navire, alerte (05/10/2026) |
 | [repartition_travail.pdf](repartition_travail.pdf) | Répartition pour la démonstration du 12/10/2026 et contrats JSON entre les parties |
 
+## Résultats
+
+| | |
+|---|---|
+| [resultats/](resultats) | **Mesures de la chaîne de vision** : campagne de 98 h simulées sur le cluster (27/11/2026, bilan, données par épisode), démo du tuteur (essais, corrections, limites) |
+
 ## Guides
 
 | | |
