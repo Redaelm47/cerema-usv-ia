@@ -2,6 +2,10 @@
 
 Ce fichier répertorie les principales évolutions du projet.
 
+## 2026-11-29
+
+- Fausses alertes relevées par la campagne de nuit du 27/11/2026, deux corrections. Le suivi (`ia/suivi`) n'ouvre plus de piste sur une boîte qui couvre d'un coup plus de 40 % de l'image (gouttes, buée, éblouissement : 28 % des épisodes de pluie, 24 % des couchers de soleil) ; ces boîtes ne cachent plus les navires visibles dessous, et un vrai navire tout proche garde sa piste. La chaîne (`ia/chaine`) : les images rejetées par le filtre qualité avant l'expert type ont leur propre budget, elles ne lui volent plus son second avis ; une piste jugée deux fois « pas un navire » est de nouveau écartée au lieu de finir en alerte « immatriculation illisible ».
+
 ## 2026-11-27
 
 - Démo du tuteur fiable : la plaque est lue et l'alerte complète envoyée dans 5 essais en temps réel sur 5 (de 38 à 78 s), contre 1 sur 3 avant. Trois causes corrigées. Le suivi (`ia/suivi`) tient compte du tangage de la caméra à ras de l'eau : l'écart vertical compte moins et la vitesse verticale n'est plus prolongée (changements de numéro sur le chalutier de 104 à 16, rien ne change sur Dingle ni sur la scène Blender 01). La chaîne (`ia/chaine`) n'abandonne plus une approche sur une seule boîte plus petite : la largeur est lissée sur une demi-seconde. Le scénario fixe son chalutier : le modèle 3D était tiré au hasard, et une fois sur quatre c'était un chalutier hauturier de 80 m, jugé assez gros pour lire de 200 m alors que ses lettres font 11 px. Scénarios : modèle 3D et immatriculation fixables par navire, et `?campagne=1&scenario=nom` pour rejouer un scénario à l'identique.

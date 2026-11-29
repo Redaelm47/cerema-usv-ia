@@ -76,7 +76,7 @@ Tous ont la même forme : un attribut `nom` et une méthode `lancer(fiche, image
 
 ### Filtre qualité (`qualite.py`)
 
-Variance du laplacien (netteté) et écart-type (contraste) du recadrage en niveaux de gris, ramené à 512 px. Pas de réseau, moins d'une milliseconde. Il passe avant les experts type et OCR. Cinq rejets d'affilée comptent pour une tentative ratée, sinon un navire toujours flou tournerait sans fin.
+Variance du laplacien (netteté) et écart-type (contraste) du recadrage en niveaux de gris, ramené à 512 px. Pas de réseau, moins d'une milliseconde. Il passe avant les experts type et OCR. Cinq rejets d'affilée comptent pour une tentative ratée, sinon un navire toujours flou tournerait sans fin. Pour l'expert type, ces tentatives ont leur propre budget (`type_image_rejetee`, autant que `max_tentatives_type`) : elles ne prennent pas la place d'un avis, sinon les deux avis « pas un navire » qui écartent une piste n'arrivaient jamais (campagne du 27/11/2026 : une boîte sur toute l'image, floue puis jugée « pas un navire » une fois, finissait en alerte).
 
 ### Type (`type.py`)
 

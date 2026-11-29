@@ -391,7 +391,26 @@ class TestFiltreQualiteDansLaChaine(unittest.TestCase):
         self.assertEqual(len(chaine.alertes), 1)
         self.assertFalse(chaine.alertes[0]["complete"])
         self.assertEqual(chaine.fiches[1].decision.tentatives,
-                         {"type": reglages.max_tentatives_type, "ocr": reglages.max_tentatives_ocr})
+                         {"type_image_rejetee": reglages.max_tentatives_type, "ocr": reglages.max_tentatives_ocr})
+
+    def test_images_rejetees_ne_privent_pas_du_second_avis_pas_un_navire(self):
+        # Campagne du 27/11/2026, tâche 3b, épisode 220 : boîte sur toute l'image, d'abord floue, puis jugée « pas un
+        # navire » une fois. Les rejets comptaient comme un essai du type : pas de second avis, alerte quand même.
+        reglages = Reglages(seuil_ocr_essai_px=float("inf"))
+        floue = Resultat(False, {"raison": "image floue", "nettete": 3.0})
+        qualite = ExpertScripte("qualite", *[floue] * reglages.max_rejets_qualite, Resultat(True, {"nettete": 80.0}))
+        pas_navire = {"types": [], "navire": False, "confiance": 0.05}
+        type_ = ExpertScripte("type", Resultat(True, {**pas_navire, "essais": 1}), Resultat(True, {**pas_navire, "essais": 2}))
+        chaine = chaine_factice(reglages, type=type_, qualite=qualite)
+        t = 0.0
+        while t < 30.0:
+            chaine.pas(observations(t, (1, 700.0)), self.IMAGE)
+            t += 0.5
+        chaine.cloturer(t)
+        self.assertEqual(type_.lancements, 2)
+        self.assertEqual(chaine.fiches[1].decision.etat, Etat.ECARTEE)
+        self.assertEqual(chaine.alertes, [])
+        self.assertEqual(chaine.fiches[1].decision.tentatives, {"type_image_rejetee": 1, "type": 2})
 
 
 if __name__ == "__main__":

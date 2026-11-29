@@ -49,7 +49,9 @@ class Suivi:
         """Une image -> message du contrat 1. Pour une source qui pousse ses images (le simulateur)."""
         if detections is None:
             detections = self.detecteur.detecter(image)
-        return observations(t, self.associateur.mettre_a_jour(detections, t))
+        forme = getattr(image, "shape", None)
+        taille = (forme[1], forme[0]) if forme is not None and len(forme) >= 2 else None
+        return observations(t, self.associateur.mettre_a_jour(detections, t, taille))
 
     def __iter__(self) -> Iterator[tuple[dict, Image]]:
         fichier = None
