@@ -18,17 +18,22 @@ class ExpertTypeFactice:
 
 
 class ExpertOCRFactice:
-    """Lit une immatriculation fixe dès que le navire dépasse le seuil de lisibilité."""
+    """Lit une immatriculation dès que le navire dépasse le seuil de lisibilité.
+
+    Sans immatriculation donnée, chaque piste a la sienne (GV 100001 pour la piste 1…) : deux navires
+    différents n'ont jamais la même immatriculation.
+    """
     nom = "ocr"
 
-    def __init__(self, reglages: Reglages, immatriculation: str = "GV 123456"):
+    def __init__(self, reglages: Reglages, immatriculation: str | None = None):
         self.reglages = reglages
         self.immatriculation = immatriculation
 
     def lancer(self, fiche: FicheNavire, image: Image) -> Resultat:
         if fiche.largeur_px < self.reglages.seuil_ocr_px:
             return Resultat(False, {"raison": "navire trop petit"})
-        return Resultat(True, {"immatriculation": self.immatriculation, "confiance": 0.9})
+        immatriculation = self.immatriculation or f"GV {100000 + fiche.id_piste % 900000:06d}"
+        return Resultat(True, {"immatriculation": immatriculation, "confiance": 0.9})
 
 
 class ExpertApprocheFactice:
