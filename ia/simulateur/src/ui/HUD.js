@@ -1,6 +1,7 @@
 // Heads-up display: telemetry, camera switch, targets, chart, settings,
 // ground-truth boxes. Small type, glass panels, one accent colour.
 import { drawImagery, drawLabels } from './MapView.js';
+import { ChainPanel, TYPE_FR } from './ChainPanel.js';
 
 const ICONS = {
   eye: '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
@@ -17,8 +18,6 @@ const ICONS = {
 const fmt = (v, d = 1) => (Number.isFinite(v) ? v.toFixed(d) : '–');
 const pad = (n) => String(n).padStart(2, '0');
 const dm = (v, pos, neg, d = 3) => { const s = v >= 0 ? pos : neg; v = Math.abs(v); const deg = Math.floor(v); return `${deg}°${fmt((v - deg) * 60, d)}′${s}`; };
-// types de navire de la chaîne (ia/chaine) en clair
-const TYPES = { peche: 'Pêche', chalutier: 'Chalutier', voilier: 'Voilier', cargo: 'Cargo', ferry: 'Ferry', vedette: 'Vedette', pneumatique: 'Pneumatique' };
 const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 const EASE_IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)';
 
@@ -118,6 +117,8 @@ export class HUD {
       conf: q('.ic-conf'), foot: q('.ic-foot'), bar: q('.ic-bar i'), st: q('.station'), stA: q('.st-a'), stB: q('.st-b'), stIc: q('.st-ic'),
       stWait: q('.st-wait'), stDone: q('.st-done'), stSub: q('.st-done small'), anims: [], run: 0,
     };
+    // panneau « Chaîne IA » : les étapes de la chaîne pour le navire suivi, sous la station sol
+    this.chain = new ChainPanel(a, this.demo);
     // settings drawer
     this.drawer = el('div', 'hud glass drawer');
     R.appendChild(this.drawer);
@@ -213,10 +214,11 @@ export class HUD {
     for (const an of id.anims) an.cancel();
     id.anims.length = 0;
     clearTimeout(id.timer);
+    clearTimeout(id.landTimer);
     const t = this.app.simClock(), heure = `${pad(t.h)}:${pad(t.m)}:${pad(t.s)}`;
     const ll = this.app.toLatLon(this.app.usv.pos.x, this.app.usv.pos.y);
     const plaque = String(m.immatriculation).trim();
-    const types = (m.types || []).map((k) => TYPES[k] || k.charAt(0).toUpperCase() + k.slice(1));
+    const types = (m.types || []).map((k) => { const t = TYPE_FR[k] || k; return t.charAt(0).toUpperCase() + t.slice(1); });
     id.txt.textContent = plaque;
     id.time.textContent = heure;
     id.pos.textContent = `${dm(ll.lat, 'N', 'S', 2)}  ${dm(ll.lon, 'E', 'O', 2)}`;
@@ -260,6 +262,8 @@ export class HUD {
     A(id.st, [{ clipPath: `inset(0 ${hideR}px 0 0 round ${R2}px)` }, { clipPath: `inset(0 0 0 0 round ${R2}px)` }], { duration: 440, delay: T.land + 60, easing: EASE_OUT });
     A(id.stWait, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-4px)' }], { duration: 160, delay: T.land, easing: 'ease-in' });
     A(id.stDone, [{ opacity: 0, transform: 'translateX(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: T.land + 150, easing: EASE_OUT });
+    // la carte est arrivée : le panneau coche « Alerte envoyée »
+    id.landTimer = setTimeout(() => { if (run === id.run) this.chain.sentToStation(m.id_piste); }, T.land);
     // 6. tout s'efface
     id.timer = setTimeout(() => {
       if (run !== id.run) return;
