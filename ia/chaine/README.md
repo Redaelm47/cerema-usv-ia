@@ -17,7 +17,7 @@ python3 -m chaine.outils.telecharger_modeles          # une fois, 100 Mo dans ch
 python3 -m chaine                                     # scénario simulé, experts factices, aucune dépendance
 python3 -m chaine --video ../data/bateau-peche-dingle.webm --largeur-vue 960 --seuil-ocr 200 \
                   --sortie runs/dingle-annotee.mp4    # vidéo, vrais experts
-python3 -m unittest discover -s chaine/tests -t .     # 220 tests
+python3 -m unittest discover -s chaine/tests -t .     # 222 tests
 ```
 
 Chaque lancement écrit le journal des décisions dans `runs/journal.jsonl` et les messages du contrat 3 dans `runs/messages.jsonl` (dossier non versionné). Options utiles :

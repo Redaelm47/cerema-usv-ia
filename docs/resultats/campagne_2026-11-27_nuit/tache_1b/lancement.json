@@ -1,0 +1,36 @@
+{
+ "nom": "2026-11-27_nuit",
+ "tache": "1b",
+ "graine": 1500,
+ "episodes": 400,
+ "duree_s": 180.0,
+ "img_s": 5.0,
+ "detecteur": "best4_2",
+ "url": "http://127.0.0.1:56753/?campagne=1&graine=1500&episodes=400&duree=180&img_s=5&ws=ws://127.0.0.1:46149&ui=0&dpr=1",
+ "commit": "3ee1576",
+ "noeud": "sl-tp-br-518",
+ "job": "84292",
+ "debut": "2026-11-27T00:52:46",
+ "mode_normal_s": null,
+ "webgl": {
+  "webgl2": true,
+  "vendeur": "Google Inc. (NVIDIA Corporation)",
+  "rendu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 3080/PCIe/SSE2, OpenGL ES 3.2)"
+ },
+ "fin": "2026-11-27T06:35:01",
+ "duree_reelle_s": 20534.7,
+ "code": 2,
+ "raison": "heure d'arrêt 06:35 atteinte",
+ "etat_page": {
+  "etat": "en_cours",
+  "episode": 338,
+  "episodes": 400,
+  "images": 304730,
+  "t_simule_s": 60945.9999996741,
+  "sans_reponse": 0,
+  "message": "",
+  "chevauchement": true,
+  "debut_ms": 1943.699999988079,
+  "images_par_s": 14.855387630044055
+ }
+}
