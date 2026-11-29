@@ -2,6 +2,10 @@
 
 Ce fichier répertorie les principales évolutions du projet.
 
+## 2026-11-29
+
+- Présentation du point tuteur du 30/11 (`docs/point_tuteur_simulation/`, PDF, version web et sources) : le problème de la donnée, le simulateur 3D Iroise, les résultats de la campagne de nuit du 27/11 (100 h simulées : navires lointains, fausses alertes, pluie et grain) et les propositions (ignorer le ciel, pleine résolution sur l'horizon, insister sur les plaques).
+
 ## 2026-11-27
 
 - Démo du tuteur fiable : la plaque est lue et l'alerte complète envoyée dans 5 essais en temps réel sur 5 (de 38 à 78 s), contre 1 sur 3 avant. Trois causes corrigées. Le suivi (`ia/suivi`) tient compte du tangage de la caméra à ras de l'eau : l'écart vertical compte moins et la vitesse verticale n'est plus prolongée (changements de numéro sur le chalutier de 104 à 16, rien ne change sur Dingle ni sur la scène Blender 01). La chaîne (`ia/chaine`) n'abandonne plus une approche sur une seule boîte plus petite : la largeur est lissée sur une demi-seconde. Le scénario fixe son chalutier : le modèle 3D était tiré au hasard, et une fois sur quatre c'était un chalutier hauturier de 80 m, jugé assez gros pour lire de 200 m alors que ses lettres font 11 px. Scénarios : modèle 3D et immatriculation fixables par navire, et `?campagne=1&scenario=nom` pour rejouer un scénario à l'identique.
