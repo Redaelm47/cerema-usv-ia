@@ -395,8 +395,13 @@ class App {
         break;
       }
       case 'manual': this.setManual(m.on !== false); break;
-      case 'alert': this.hud.alert(m.text || 'Alerte', m.detail || '', m.duration_ms || 5000); break;
-      case 'detections': this.detections = m.boxes || []; this.detT = performance.now(); break;
+      // alerte complète avec plaque : carte animée envoyée à la station sol ; sinon (partielle, ancien format) : bandeau
+      case 'alert':
+        this.hud.chain.alert(m);
+        if (m.complete === true && m.immatriculation && this.hud.identified(m)) break;
+        this.hud.alert(m.text || 'Alerte', m.detail || '', m.duration_ms || 5000, m.complete === false);
+        break;
+      case 'detections': this.detections = m.boxes || []; this.detT = performance.now(); this.hud.chain.detections(this.detections); break;
       default: break;
     }
   }

@@ -129,6 +129,7 @@ class Pipeline:
             self.state = "approche"
             if time.time() - self.last_alert > 5:
                 self.last_alert = time.time()
+                # une alerte complète ajoute "complete": True et "immatriculation" (carte animée, voir le README)
                 msgs.append({"type": "alert", "text": "Navire détecté", "detail": f"relèvement {bearing:.0f}° · ~{dist:.0f} m"})
 
         if self.state == "approche":

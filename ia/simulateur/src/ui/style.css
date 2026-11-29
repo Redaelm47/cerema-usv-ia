@@ -114,6 +114,78 @@ body { font-family: var(--sans); color: var(--text); -webkit-font-smoothing: ant
 .alert i { width: 8px; height: 8px; border-radius: 50%; background: var(--alert); box-shadow: 0 0 12px rgba(226, 101, 74, 0.8); }
 .alert span { font-size: 12px; }
 .alert small { color: var(--muted); font-family: var(--mono); }
+.alert.quiet i { background: var(--muted); box-shadow: none; }
+
+/* alerte complète : carte « Navire identifié », puis envoi vers la station sol (animée depuis HUD.identified) */
+.demo, .send { position: absolute; inset: 0; pointer-events: none; }
+/* posée sur la mer, en bas de l'image : le navire reste visible sur l'horizon même quand la caméra tangue */
+.idcard { position: absolute; bottom: max(56px, 8vh); left: calc(50% - 270px); width: 540px; box-sizing: border-box; padding: 16px 20px 14px; background: var(--glass-strong); opacity: 0; transform-origin: 50% 50%; }
+.ic-head { display: flex; align-items: center; gap: 11px; }
+.ic-head > div { flex: 1; min-width: 0; }
+.ic-tile { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(216, 181, 99, 0.13); color: var(--accent); flex: none; }
+.ic-tile svg, .st-ic svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic-title { font-family: var(--serif); font-size: 15px; }
+.ic-pos { color: var(--muted); font-family: var(--mono); font-size: 10.5px; margin-top: 2px; white-space: pre; }
+.ic-time { align-self: flex-start; color: var(--muted); font-family: var(--mono); font-size: 11px; font-variant-numeric: tabular-nums; }
+.ic-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-top: 16px; }
+.ic-k { color: var(--muted); font-size: 11px; margin-bottom: 6px; }
+.ic-plate { position: relative; display: inline-block; }
+.ic-txt { display: block; font-family: var(--mono); font-size: 44px; line-height: 1.05; font-weight: 500; letter-spacing: 0.05em; color: var(--text); white-space: nowrap; }
+.ic-scan { position: absolute; top: -6px; bottom: -6px; left: 0; width: 100%; opacity: 0; }
+.ic-scan::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; border-radius: 1px; background: var(--accent); box-shadow: 0 0 12px 2px rgba(216, 181, 99, 0.55); }
+.ic-stats { display: grid; grid-template-columns: repeat(3, auto); gap: 22px; padding-bottom: 5px; }
+.ic-stats span { display: block; color: var(--muted); font-size: 10.5px; margin-bottom: 3px; }
+.ic-stats b { font-weight: 400; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ic-piste, .ic-conf { font-family: var(--mono); }
+.ic-foot { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; opacity: 0; }
+.ic-bar { flex: 1; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.ic-bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+.station { position: absolute; top: 76px; left: 20px; height: 40px; display: flex; align-items: center; gap: 6px; padding-right: 18px; border-radius: 21px; background: var(--glass-strong); opacity: 0; }
+.st-ic { position: relative; width: 40px; height: 40px; border-radius: 50%; flex: none; color: var(--accent); }
+.st-ic > span { position: absolute; inset: 0; display: grid; place-items: center; }
+.st-ic svg { width: 17px; height: 17px; }
+.st-b { opacity: 0; }
+.st-txt { position: relative; white-space: nowrap; }
+.st-wait { position: absolute; left: 0; top: 50%; margin-top: -0.65em; font-size: 13px; line-height: 1.3; }
+.st-done { display: flex; flex-direction: column; gap: 1px; opacity: 0; }
+.st-done b { font-weight: 400; font-size: 13px; }
+.st-done small { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+@media (max-width: 1100px) { .station { top: 124px; } }
+#ui.hidden .station { top: 18px; } /* interface masquée : la station prend le coin */
+
+/* panneau « Chaîne IA » : les six étapes du navire suivi, sous la station sol (ChainPanel.js) */
+.chain { position: absolute; left: 20px; top: 128px; width: 262px; box-sizing: border-box; padding: 13px 16px 10px; background: var(--glass-strong); opacity: 0; transform: translateY(-4px); transition: opacity 0.35s ease, transform 0.35s ease; }
+.chain.show { opacity: 1; transform: none; }
+.ch-head { font-family: var(--serif); font-size: 14px; margin-bottom: 8px; }
+.ch-steps { list-style: none; margin: 0; padding: 0; }
+.step { position: relative; display: grid; grid-template-columns: 14px auto 1fr; grid-template-rows: 27px auto; align-items: center; column-gap: 10px; }
+.step::before { content: ""; position: absolute; left: 6.5px; top: 23.5px; bottom: -3.5px; width: 1px; background: rgba(255, 255, 255, 0.1); transition: background 0.3s ease; }
+.step:last-child::before { display: none; }
+.step.done::before { background: rgba(216, 181, 99, 0.4); }
+.mk { position: relative; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); display: grid; place-items: center; color: var(--accent); transition: background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease; }
+.mk svg { width: 10px; height: 10px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(0.6); transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.23, 1, 0.32, 1); }
+.step.done .mk { border-color: transparent; background: rgba(216, 181, 99, 0.18); }
+.step.done .mk svg { opacity: 1; transform: none; }
+.step.cur .mk { border-color: var(--accent); }
+.step.cur .mk::before { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--accent); }
+.step.cur .mk::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--accent); opacity: 0; animation: chpulse 1.8s ease-out infinite; }
+@keyframes chpulse { from { transform: scale(0.6); opacity: 0.7; } to { transform: scale(1.25); opacity: 0; } }
+.step.fail .mk { border-color: var(--muted); }
+.step.fail .mk::before { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 1px; margin: 0 0 0 -3px; background: var(--muted); }
+.step .lb { font-size: 12px; white-space: nowrap; transition: color 0.25s ease, opacity 0.25s ease; }
+.step .vl { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.step.todo .lb { color: var(--muted); opacity: 0.55; }
+.step.todo .mk { opacity: 0.6; }
+.step.fail .vl { font-family: var(--sans); font-size: 11px; color: var(--text); }
+.step[data-k="ocr"].done .vl { color: var(--text); }
+.gauge { display: inline-flex; gap: 3px; vertical-align: middle; }
+.gauge i { width: 9px; height: 4px; border-radius: 1px; background: rgba(255, 255, 255, 0.12); transition: background 0.2s ease; }
+.gauge i.on { background: var(--accent); }
+.ch-bar { grid-column: 2 / -1; grid-row: 2; display: none; height: 2px; margin: 0 0 7px; border-radius: 1px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.step.bar .ch-bar { display: block; }
+.ch-bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); transition: transform 0.3s ease; }
+#ui.hidden .chain { top: 68px; }
+@media (max-width: 1100px) { .chain { top: 174px; } }
 
 /* loading */
 #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #0b0c0d; color: var(--text); z-index: 10; transition: opacity 0.6s ease; }
