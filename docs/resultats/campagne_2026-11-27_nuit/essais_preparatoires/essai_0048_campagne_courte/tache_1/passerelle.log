@@ -1,0 +1,8 @@
+détecteur : best4_2 sur cuda:0 (classes [0]), détection sûre à 55%, experts après 5 détections sûres d'affilée
+chaîne IA prête, en attente du simulateur sur ws://127.0.0.1:55565
+simulateur connecté (campagne)
+image 2028x1520, champ horizontal 64°, seuil OCR 300 px
+épisode 0 (Couchant, Goulet sud) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 60 s simulées en 39 s
+épisode 1 (Clair, Sainte-Anne) : 0/1 navires détectés, 0/1 plaques lues, 0 alerte(s) sur hallucination, 60 s simulées en 20 s
+2 épisodes, 0.033 h simulées en 1.0 min (2.03 h simulées par heure)
+CAMPAGNE FINIE
