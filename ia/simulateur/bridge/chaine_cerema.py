@@ -312,7 +312,12 @@ class Pont:
                 else:
                     texte = "Alerte partielle" + (f" · {m['immatriculation']} ?" if m.get("immatriculation") else "")
                 print(f"ALERTE piste {m['id_piste']} : {texte} ({types}) : {m.get('raison')}", flush=True)
-                out.append({"type": "alert", "text": texte, "detail": f"piste {m['id_piste']} · {types} · {m.get('raison')}", "duration_ms": 6000})
+                # champs facultatifs repris du contrat 3 : le simulateur anime l'alerte complète (carte de la plaque
+                # envoyée à la station sol) et garde un bandeau discret pour la partielle
+                out.append({"type": "alert", "text": texte, "detail": f"piste {m['id_piste']} · {types} · {m.get('raison')}", "duration_ms": 6000,
+                            "complete": bool(m.get("complete")), "immatriculation": m.get("immatriculation"),
+                            "confiance_immatriculation": m.get("confiance_immatriculation"), "types": list(m.get("types") or []),
+                            "id_piste": m.get("id_piste"), "raison": m.get("raison")})
             elif m.get("genre") == "decision" and m.get("action") == "approche":
                 out.append({"type": "alert", "text": f"Chaîne IA : approche du navire #{m['id_piste']}", "detail": m.get("raison", ""), "duration_ms": 4000})
         self.sortie.nouveaux.clear()
