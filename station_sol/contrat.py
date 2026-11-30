@@ -2,6 +2,9 @@
 
 Voir docs/repartition_travail.pdf. Un message est un objet JSON ; aucune image n'est envoyée.
 """
+import base64
+import math
+import struct
 
 GENRES = ("alerte", "decision", "etat")
 ACTIONS = ("expert_type", "expert_ocr", "approche", "alerte_complete", "alerte_partielle")
@@ -40,6 +43,26 @@ CHAMPS = {
 }
 
 
+def lire_signature(champ):
+    """Champ `signature` d'une alerte -> liste de floats de norme 1. Lève ValueError s'il est mal formé."""
+    if not isinstance(champ, dict):
+        raise ValueError("signature : objet attendu")
+    dimension = champ.get("dimension")
+    if not isinstance(dimension, int) or isinstance(dimension, bool) or not 0 < dimension <= 4096:
+        raise ValueError("signature : dimension entière attendue")
+    try:
+        brut = base64.b64decode(champ.get("f16", ""), validate=True)
+    except (ValueError, TypeError) as erreur:
+        raise ValueError(f"signature : base64 illisible ({erreur})") from None
+    if len(brut) != 2 * dimension:
+        raise ValueError(f"signature : {len(brut) // 2} nombres pour une dimension de {dimension}")
+    v = struct.unpack(f"<{dimension}e", brut)
+    norme = math.sqrt(sum(x * x for x in v))
+    if not math.isfinite(norme) or norme == 0:
+        raise ValueError("signature : vecteur nul ou non fini")
+    return [x / norme for x in v]
+
+
 def _du_bon_type(valeur, attendu):
     if isinstance(attendu, tuple):
         return valeur is None or _du_bon_type(valeur, attendu[0])
@@ -74,6 +97,12 @@ def verifier(message):
             nom = attendu[0] + " ou null" if isinstance(attendu, tuple) else attendu
             erreurs.append(f"{champ} doit être de type {nom}")
 
+    if genre == "alerte" and message.get("signature") is not None:
+        # Champ facultatif : signature visuelle du navire pour le registre (voir registre.py).
+        try:
+            lire_signature(message["signature"])
+        except ValueError as erreur:
+            erreurs.append(str(erreur))
     if genre == "decision" and message.get("action") not in ACTIONS:
         erreurs.append(f"action inconnue : {message.get('action')!r} (attendu : {', '.join(ACTIONS)})")
     if genre == "etat" and message.get("mode") not in MODES:

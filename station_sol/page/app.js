@@ -123,6 +123,20 @@ function dejaVu(d) {
   return el("p", "deja-vu", "Déjà vu ? ", certitude, qui, sim, quand);
 }
 
+// Fiche du registre des navires où la station a rangé l'alerte (ajoutée par la station, pas par le drone).
+function ficheRegistre(r) {
+  if (!r || typeof r !== "object") return null;
+  const statuts = { nouveau: "nouveau", connu: "connu", a_surveiller: "à surveiller", en_infraction: "en infraction" };
+  const pourcentage = typeof r.ressemblance === "number" ? ` (${Math.round(r.ressemblance * 100)} %)` : "";
+  const comment = {
+    immatriculation: " · reconnue par l'immatriculation",
+    ressemblance: ` · reconnue par la ressemblance${pourcentage}`,
+  }[r.rattachement] ?? (r.ressemble_a ? ` · nouvelle fiche, ressemble à la fiche n° ${r.ressemble_a}${pourcentage} : à vérifier`
+    : " · nouvelle fiche");
+  return el("p", `fiche-alerte ${r.statut}`, "Registre : fiche n° ", r.numero, r.nom ? ` (${r.nom})` : "",
+    " · ", statuts[r.statut] ?? r.statut, comment);
+}
+
 function rendreAlertes() {
   const liste = $("alertes");
   liste.replaceChildren(...etat.alertes.slice().reverse().map((a, i) => {
@@ -137,6 +151,7 @@ function rendreAlertes() {
         a.immatriculation ? el("span", "immat", a.immatriculation) : "non lue", confiance),
       a.textes_lus && a.textes_lus.length ? el("p", null, "Texte lu sur la coque : ", a.textes_lus.join(", ")) : null,
       dejaVu(a.deja_vu),
+      ficheRegistre(a.registre),
       el("p", "raison", a.raison));
   }));
   alertesDejaVues = etat.alertes.length;
@@ -168,6 +183,7 @@ function rendreNavires() {
 function rendreJournal() {
   $("journal").replaceChildren(...etat.journal.slice().reverse().map((m) => {
     const { genre, t, ...reste } = m;
+    if (reste.signature) reste.signature = `<${reste.signature.dimension} nombres>`;
     return el("li", null, `${secondes(t).padStart(8)}  `, el("span", `genre ${genre}`, genre.padEnd(9)),
       JSON.stringify(reste));
   }));

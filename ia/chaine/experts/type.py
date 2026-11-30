@@ -105,6 +105,14 @@ class ExpertType:
                                "signature": signature, "largeur_recadrage": int(recadrage.shape[1]),
                                "couleur": signature_couleur_bandes(recadrage)})
 
+    def empreinte(self, fiche: FicheNavire, image: Image) -> dict | None:
+        """Empreinte seule (réseau figé et couleur, sans la tête de types) : pour la collecte de la ré-identification."""
+        recadrage = recadrer(image, fiche.suivi.boite, self.marge)
+        if min(recadrage.shape[:2], default=0) < 2:
+            return None
+        return {"signature": self.signature.calculer(recadrage), "largeur_recadrage": int(recadrage.shape[1]),
+                "couleur": signature_couleur_bandes(recadrage)}
+
     def oublier(self, id_piste: int) -> None:
         self.cumuls.pop(id_piste, None)
 

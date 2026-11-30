@@ -23,7 +23,9 @@ Ce module ne dépend que de NumPy : il se teste sans modèle ni image.
 """
 from __future__ import annotations
 
+import base64
 import json
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -46,7 +48,8 @@ class ReglagesReid:
     seuil_sur: float = 0.90           # aucune confusion mesurée, 55 % des paires du même navire
     marge: float = 0.03               # écart minimal avec le meilleur navire d'une AUTRE identité
     seuil_incoherence: float = 0.60   # sous ce seuil, même immatriculation mais apparence incompatible
-    largeur_min_px: float = 80.0      # recadrage plus petit : signature trop pauvre, non gardée
+    largeur_min_px: float = 48.0      # recadrage plus petit : signature trop pauvre, non gardée (étude du 30/11 :
+                                      # 48-64 px vaut presque 64-96 px ; c'était 80 px)
     signatures_par_piste: int = 8     # signatures gardées pour une piste en cours
     signatures_par_navire: int = 12   # signatures gardées pour un navire en mémoire
     redondance: float = 0.97          # une signature aussi proche d'une signature gardée n'apporte rien
@@ -128,6 +131,27 @@ class Correspondance:
                 "marge": None if self.marge is None else round(float(self.marge), 3),
                 "pistes_precedentes": list(self.navire.pistes),
                 "indices": {k: round(float(v), 3) for k, v in self.indices.items()}}
+
+
+def signature_message(signatures: np.ndarray | None) -> dict[str, Any] | None:
+    """Champ `signature` de l'alerte (ajout au contrat 3) : moyenne des vues de la piste, ramenée à la norme 1,
+    en float16 petit-boutiste encodé en base64 (768 nombres : 2 Ko de texte). Sert au registre des navires
+    de la station sol. None si la piste n'a aucune signature."""
+    if signatures is None or len(signatures) == 0:
+        return None
+    moyenne = normaliser(np.asarray(signatures, dtype=np.float32).mean(axis=0))
+    if moyenne is None:
+        return None
+    return {"dimension": int(moyenne.size), "vues": int(len(signatures)),
+            "f16": base64.b64encode(moyenne.astype("<f2").tobytes()).decode("ascii")}
+
+
+def lire_signature_message(champ: dict[str, Any]) -> np.ndarray:
+    """Inverse de `signature_message` : le vecteur (float32, norme 1)."""
+    v = np.frombuffer(base64.b64decode(champ["f16"]), dtype="<f2").astype(np.float32)
+    if v.size != int(champ["dimension"]):
+        raise ValueError(f"signature de {v.size} nombres, {champ['dimension']} annoncés")
+    return normaliser(v)
 
 
 def normaliser(vecteur: Any) -> np.ndarray | None:
@@ -404,16 +428,25 @@ class MemoireNavires:
     # Sauvegarde entre deux missions
 
     def sauver(self, chemin: str | Path) -> None:
-        """Deux fichiers : `<chemin>.json` (description lisible) et `<chemin>.npz` (signatures)."""
+        """Deux fichiers : `<chemin>.json` (description lisible) et `<chemin>.npz` (signatures).
+
+        Écrits d'abord à côté puis renommés : un arrêt brutal pendant l'écriture laisse l'ancienne version intacte."""
         chemin = Path(chemin)
         chemin.parent.mkdir(parents=True, exist_ok=True)
         meta = {"version": 2, "dimension": self.dimension, "prochain": self._prochain,
                 "navires": [n.resume() for n in self.navires.values()]}
-        chemin.with_suffix(".json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
         tableaux = {f"n{n.numero}": n.signatures.astype(np.float32) for n in self.navires.values()}
         tableaux.update({f"c{n.numero}": n.couleurs.astype(np.float32)
                          for n in self.navires.values() if n.couleurs is not None})
-        np.savez_compressed(chemin.with_suffix(".npz"), **tableaux)
+        provisoire_npz = chemin.with_suffix(".npz.tmp")
+        provisoire_json = chemin.with_suffix(".json.tmp")
+        with open(provisoire_npz, "wb") as f:
+            np.savez_compressed(f, **tableaux)
+        provisoire_json.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+        # Le .npz d'abord : il contient toujours au moins les navires que le .json annonce (un numéro n'est jamais
+        # réutilisé), sauf si la mémoire en a oublié un entre-temps (_limiter), ce que `charger` tolère.
+        os.replace(provisoire_npz, chemin.with_suffix(".npz"))
+        os.replace(provisoire_json, chemin.with_suffix(".json"))
 
     @classmethod
     def charger(cls, chemin: str | Path, reglages: ReglagesReid | None = None) -> "MemoireNavires":
@@ -425,6 +458,8 @@ class MemoireNavires:
         memoire.dimension, memoire._prochain = meta["dimension"], int(meta["prochain"])
         with np.load(chemin.with_suffix(".npz")) as signatures:
             for n in meta["navires"]:
+                if f"n{n['numero']}" not in signatures.files:   # oublié entre l'écriture des deux fichiers
+                    continue
                 memoire.navires[n["numero"]] = NavireConnu(
                     n["numero"], n["immatriculation"], list(n["types"]), signatures[f"n{n['numero']}"],
                     n["premiere_alerte_t"], n["derniere_alerte_t"], list(n["pistes"]), n.get("ressemble_a"),

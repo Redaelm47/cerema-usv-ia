@@ -4,6 +4,10 @@ Ce fichier répertorie les principales évolutions du projet.
 
 ## 2026-11-30
 
+- Ré-identification : collecte d'empreintes pendant la vie de la piste, hors de la file des experts (jusqu'à 4 vues dès 48 px, une par 0,5 s, un calcul au plus par image) ; la mémoire accepte les vues dès 48 px au lieu de 80. Sur la scène Blender : 9 alertes sur 10 avec empreinte au lieu de 4, registre de 10 à 3 fiches, 7 rattachements automatiques justes. Étude de cas et chiffres dans `ia/chaine/REIDENTIFICATION.md`.
+- Registre des navires (`station_sol/registre.py`) : une fiche par navire dans une base SQLite de la station, avec sa signature visuelle (768 nombres) envoyée par le drone dans le nouveau champ `signature` de l'alerte (avec `--reid`). Une immatriculation validée désigne toujours la même fiche ; une ressemblance est signalée, jamais fusionnée sans un contrôleur. Depuis la page, les contrôleurs renseignent nom, propriétaire, port, statut et notes, corrigent l'immatriculation, fusionnent ou suppriment une fiche, avec historique. `python -m chaine.outils.registre_vers_memoire` recopie le registre dans la mémoire du drone avant une mission. Ajout au contrat 3 à valider avec Reda.
+- Registre des navires, trois niveaux : immatriculation validée (même fiche), ressemblance sûre >= 0,90 avec marge 0,03 et types compatibles (rattachement automatique, détachable par un contrôleur, et l'immatriculation lue plus tard complète la fiche), ressemblance probable 0,85 à 0,90 (fiche à vérifier). Une observation par alerte, toutes les signatures gardées. Le drone écrit sa mémoire des navires après chaque alerte, de façon atomique.
+- Station sol : contenu des messages dans l'encart de la boîte d'envoi (résumé, message complet au clic, filtre par genre).
 - Station sol : encart « Boîte d'envoi du drone » sur la page (`serveur.py --boite FICHIER`) avec compteurs en direct (en attente, accusés, états périmés, refusés) et dernières lignes de la base, et bouton qui simule une coupure de liaison, pour montrer qu'aucun message ne se perd.
 
 ## 2026-11-26
