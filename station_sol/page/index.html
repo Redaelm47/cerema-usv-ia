@@ -62,12 +62,19 @@
           <div class="tuile"><span class="etiquette">Refusés (hors contrat)</span>
             <span id="boite-refuses" class="valeur">0</span></div>
         </div>
+        <div class="filtres-boite" role="group" aria-label="Genre des messages affichés">
+          <button type="button" class="filtre actif" data-genre="">Tous</button>
+          <button type="button" class="filtre" data-genre="alerte">Alertes</button>
+          <button type="button" class="filtre" data-genre="decision">Décisions</button>
+          <button type="button" class="filtre" data-genre="etat">États</button>
+        </div>
         <div class="defilement">
           <table class="boite-table">
-            <thead><tr><th>N°</th><th>Genre</th><th>Statut</th><th>Écrit il y a</th></tr></thead>
+            <thead><tr><th>N°</th><th>Genre</th><th>Contenu du message</th><th>Statut</th><th>Écrit il y a</th></tr></thead>
             <tbody id="boite-lignes"></tbody>
           </table>
         </div>
+        <p class="boite-fichier">Cliquer sur une ligne pour voir le message complet, tel qu'il est gardé dans la base.</p>
         <p id="boite-fichier" class="boite-fichier"></p>
       </div>
       <p id="boite-indispo" class="vide"></p>
