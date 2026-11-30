@@ -20,6 +20,24 @@ python rejouer.py                   # rejoue exemples/scenario_demo.jsonl (~22 s
 python rejouer.py --vitesse 3 --boucle
 ```
 
+## Montrer la boîte d'envoi du drone (démonstration)
+
+La page a un encart « Boîte d'envoi du drone » : il montre la base SQLite où la chaîne garde ses messages jusqu'à l'accusé de la station (`ia/chaine/boite.py`), et un bouton qui simule une coupure de liaison. Le tout tourne sur un seul ordinateur, la station lisant directement le fichier du drone, en lecture seule.
+
+```bash
+cd station_sol
+python serveur.py --boite ../ia/runs/boite.db       # terminal 1, puis ouvrir http://localhost:8000
+
+cd ia
+python -m chaine --messages http://localhost:8000/message --boite runs/boite.db   # terminal 2
+```
+
+1. Les messages arrivent : « accusés par la station » monte, « en attente à bord » reste à 0.
+2. **Couper la liaison** : la station refuse les messages (réponse 503, comme un réseau en panne). L'encart passe en rouge, « en attente » monte, les anciens `etat` sont marqués périmés : seul le dernier partira.
+3. **Rétablir la liaison** : les messages gardés partent, les alertes d'abord, et apparaissent sur la page. Le drone réessaie de plus en plus espacé pendant une coupure (1 s, 2 s, 4 s... jusqu'à 30 s) : après une longue coupure, compter jusqu'à 30 s avant le renvoi, ou moins si une alerte arrive entre-temps.
+
+Sans `--boite`, l'encart n'affiche que le bouton de coupure. En mer, le fichier reste à bord : la station ne peut pas le lire, cette vue ne sert qu'à la démonstration.
+
 ## Suivre la mission depuis un téléphone
 
 Le téléphone doit être sur le même réseau que le Mac. Le serveur affiche au démarrage l'adresse à ouvrir, de la forme `http://nom-du-mac.local:8000`. La page s'adapte à un écran étroit.
@@ -78,7 +96,7 @@ Si le contrat change, mettre à jour ensemble `contrat.py`, ce tableau et `exemp
 
 | Fichier | Rôle |
 |---|---|
-| `serveur.py` | reçoit les messages, les vérifie, les pousse vers la page (Server-Sent Events) et les enregistre dans `journaux/` |
+| `serveur.py` | reçoit les messages, les vérifie, les pousse vers la page (Server-Sent Events) et les enregistre dans `journaux/` ; avec `--boite`, montre la boîte d'envoi du drone et simule une coupure de liaison |
 | `contrat.py` | vérification des messages selon le contrat n°3 |
 | `client.py` | fonction `envoyer()` à utiliser côté drone |
 | `rejouer.py` | rejoue un fichier de faux messages au rythme de leur `t` |

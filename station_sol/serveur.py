@@ -7,6 +7,8 @@ Routes :
     POST /reinitialiser  vide l'historique
     GET  /flux           flux en direct pour la page (Server-Sent Events)
     GET  /messages       messages reçus depuis ?depuis=N, quand le flux en direct ne passe pas
+    POST /liaison        ?coupee=1 simule une coupure (les messages sont refusés en 503), ?coupee=0 la rétablit
+    GET  /boite          état de la boîte d'envoi SQLite du drone (option --boite) et de la liaison simulée
     GET  /               page opérateur
 """
 
@@ -14,6 +16,8 @@ import argparse
 import json
 import queue
 import socket
+import sqlite3
+import time
 import threading
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -40,6 +44,7 @@ class Station:
         self.abonnes = []
         self.verrou = threading.Lock()
         self.journal = journal
+        self.liaison_coupee = False  # coupure simulée depuis la page, pour la démonstration de la boîte d'envoi
 
     def ajouter(self, message):
         with self.verrou:
@@ -69,6 +74,41 @@ class Station:
             self.abonnes.remove(abonne)
 
 
+STATUTS_BOITE = {0: "en_attente", 1: "envoye", 2: "refuse", 3: "remplace"}  # comme ia/chaine/boite.py
+
+
+def lire_boite(chemin, derniers=8):
+    """Compteurs et dernières lignes de la boîte d'envoi du drone, lue en lecture seule.
+
+    Pour la démonstration sur un seul ordinateur : la station lit directement le fichier SQLite que la chaîne
+    écrit (`python -m chaine --boite FICHIER`). En mer, ce fichier reste à bord et la station ne le voit pas."""
+    if chemin is None:
+        return {"disponible": False, "raison": "serveur lancé sans --boite"}
+    if not chemin.is_file():
+        return {"disponible": False, "fichier": str(chemin),
+                "raison": "fichier pas encore créé : lancer la chaîne avec --boite sur ce fichier"}
+    try:
+        base = sqlite3.connect(chemin.as_uri() + "?mode=ro", uri=True, timeout=1)
+        try:
+            compteurs = {nom: 0 for nom in STATUTS_BOITE.values()}
+            for statut, nombre in base.execute("SELECT statut, COUNT(*) FROM messages GROUP BY statut"):
+                compteurs[STATUTS_BOITE.get(statut, str(statut))] = nombre
+            attente_par_genre = dict(base.execute(
+                "SELECT genre, COUNT(*) FROM messages WHERE statut = 0 GROUP BY genre"))
+            lignes = base.execute("SELECT id, cree_le, genre, statut FROM messages ORDER BY id DESC LIMIT ?",
+                                  (derniers,)).fetchall()
+        finally:
+            base.close()
+    except sqlite3.Error as erreur:
+        return {"disponible": False, "fichier": str(chemin), "raison": f"lecture impossible : {erreur}"}
+    maintenant = time.time()
+    return {"disponible": True, "fichier": str(chemin), "compteurs": compteurs,
+            "en_attente_par_genre": attente_par_genre,
+            "derniers": [{"id": i, "age_s": round(maintenant - cree_le, 1), "genre": genre,
+                          "statut": STATUTS_BOITE.get(statut, str(statut))}
+                         for i, cree_le, genre, statut in lignes]}
+
+
 def lire_messages(corps):
     """Accepte un objet JSON seul ou plusieurs objets, un par ligne (JSON Lines)."""
     texte = corps.decode("utf-8").strip()
@@ -80,11 +120,12 @@ def lire_messages(corps):
 
 class Gestionnaire(BaseHTTPRequestHandler):
     station = None
+    boite = None  # chemin du fichier SQLite de la boîte d'envoi du drone (option --boite)
 
     def log_message(self, format, *args):
         pass  # on n'affiche que les messages reçus et les erreurs
 
-    def _repondre(self, code, contenu, type_contenu="application/json; charset=utf-8"):
+    def _repondre(self, code, contenu, type_contenu="application/json; charset=utf-8", cors=False):
         if isinstance(contenu, (dict, list)):
             contenu = json.dumps(contenu, ensure_ascii=False)
         if isinstance(contenu, str):
@@ -92,6 +133,9 @@ class Gestionnaire(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", type_contenu)
         self.send_header("Content-Length", str(len(contenu)))
+        if cors:
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
         self.wfile.write(contenu)
 
@@ -100,8 +144,18 @@ class Gestionnaire(BaseHTTPRequestHandler):
             self.station.reinitialiser()
             print("historique vidé")
             return self._repondre(200, {"ok": True})
+        if urlsplit(self.path).path == "/liaison":
+            coupee = parse_qs(urlsplit(self.path).query).get("coupee", ["1"])[0] not in ("0", "non", "false")
+            self.station.liaison_coupee = coupee
+            print("liaison simulée : COUPÉE (les messages du drone sont refusés)" if coupee
+                  else "liaison simulée : rétablie")
+            return self._repondre(200, {"liaison_coupee": coupee}, cors=True)
         if self.path != "/message":
             return self._repondre(404, {"erreur": "route inconnue"})
+        if self.station.liaison_coupee:
+            # Comme un réseau en panne pour le drone : pas d'accusé, la boîte d'envoi garde le message.
+            self.rfile.read(int(self.headers.get("Content-Length", 0)))
+            return self._repondre(503, {"erreur": "liaison coupée (simulation)"})
 
         corps = self.rfile.read(int(self.headers.get("Content-Length", 0)))
         try:
@@ -136,6 +190,9 @@ class Gestionnaire(BaseHTTPRequestHandler):
             return self._flux()
         if chemin == "/messages":
             return self._messages_depuis(urlsplit(self.path).query)
+        if chemin == "/boite":
+            return self._repondre(200, {**lire_boite(self.boite), "liaison_coupee": self.station.liaison_coupee},
+                                  cors=True)
         nom = "index.html" if chemin == "/" else chemin.lstrip("/")
         fichier = (PAGE / nom).resolve()
         if fichier.parent != PAGE or not fichier.is_file() or fichier.suffix not in TYPES_FICHIERS:
@@ -221,6 +278,9 @@ def main():
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--sans-journal", action="store_true",
                         help="ne pas enregistrer les messages reçus dans journaux/")
+    parser.add_argument("--boite", metavar="FICHIER",
+                        help="boîte d'envoi SQLite du drone à afficher sur la page (démonstration sur un seul "
+                             "ordinateur : le même fichier que `python -m chaine --boite FICHIER`)")
     args = parser.parse_args()
 
     journal = None
@@ -229,6 +289,7 @@ def main():
         journal = DOSSIER / "journaux" / f"messages_{datetime.now():%Y-%m-%d_%H-%M-%S}.jsonl"
 
     Gestionnaire.station = Station(journal)
+    Gestionnaire.boite = Path(args.boite).resolve() if args.boite else None
     if ":" in args.hote:
         serveur = ServeurDoublePile((args.hote, args.port), Gestionnaire)
     else:
@@ -243,6 +304,8 @@ def main():
         print(f"                                  ou, par son numéro : http://{adresse}:{args.port}")
     if journal:
         print(f"Journal     : {journal}")
+    if Gestionnaire.boite:
+        print(f"Boîte       : {Gestionnaire.boite} (lue en lecture seule)")
     try:
         serveur.serve_forever()
     except KeyboardInterrupt:

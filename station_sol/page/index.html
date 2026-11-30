@@ -42,6 +42,37 @@
       </div>
     </section>
 
+    <section id="boite" class="carte boite" aria-label="Boîte d'envoi du drone">
+      <div class="boite-tete">
+        <div>
+          <h2>Boîte d'envoi du drone <span id="boite-liaison" class="badge-liaison ok">liaison active</span></h2>
+          <p class="boite-explication">Chaque message attend dans une base SQLite à bord jusqu'à ce que la station
+            l'accuse : une coupure ne fait rien perdre, les alertes repartent en premier.</p>
+        </div>
+        <button id="boite-bouton" type="button" class="bouton">Couper la liaison</button>
+      </div>
+      <div id="boite-contenu" hidden>
+        <div class="boite-compteurs">
+          <div class="tuile"><span class="etiquette">En attente à bord</span>
+            <span id="boite-attente" class="valeur">0</span><span id="boite-attente-detail" class="detail"></span></div>
+          <div class="tuile"><span class="etiquette">Accusés par la station</span>
+            <span id="boite-envoyes" class="valeur">0</span></div>
+          <div class="tuile"><span class="etiquette">États périmés écartés</span>
+            <span id="boite-remplaces" class="valeur">0</span><span class="detail">seul le dernier compte</span></div>
+          <div class="tuile"><span class="etiquette">Refusés (hors contrat)</span>
+            <span id="boite-refuses" class="valeur">0</span></div>
+        </div>
+        <div class="defilement">
+          <table class="boite-table">
+            <thead><tr><th>N°</th><th>Genre</th><th>Statut</th><th>Écrit il y a</th></tr></thead>
+            <tbody id="boite-lignes"></tbody>
+          </table>
+        </div>
+        <p id="boite-fichier" class="boite-fichier"></p>
+      </div>
+      <p id="boite-indispo" class="vide"></p>
+    </section>
+
     <div class="colonnes">
       <section class="carte">
         <h2>Alertes <span id="nb-alertes" class="compteur">0</span></h2>
