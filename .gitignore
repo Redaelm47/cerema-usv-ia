@@ -25,6 +25,7 @@ runs/
 
 # Journaux de la station sol
 station_sol/journaux/
+station_sol/registre/
 
 # LaTeX
 *.aux

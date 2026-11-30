@@ -9,6 +9,12 @@ Routes :
     GET  /messages       messages reçus depuis ?depuis=N, quand le flux en direct ne passe pas
     POST /liaison        ?coupee=1 simule une coupure (les messages sont refusés en 503), ?coupee=0 la rétablit
     GET  /boite          état de la boîte d'envoi SQLite du drone (option --boite) et de la liaison simulée
+    GET  /registre               registre des navires (une fiche par navire, voir registre.py)
+    GET  /registre/N             fiche n° N : détail, signature moyenne, historique
+    POST /registre/N             {"qui": ..., "changements": {...}} : infos, statut, immatriculation
+    POST /registre/N/fusionner   {"qui": ..., "avec": M} : la fiche M est le même navire, elle disparaît dans N
+    POST /registre/N/detacher    {"qui": ..., "observation": O} : rattachement automatique faux, O part dans une fiche
+    POST /registre/N/supprimer   {"qui": ...}
     GET  /               page opérateur
 """
 
@@ -25,6 +31,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from contrat import verifier
+from registre import RefusRegistre, Registre
 
 DOSSIER = Path(__file__).resolve().parent
 PAGE = DOSSIER / "page"
@@ -118,6 +125,13 @@ def lire_corps(corps):
         return corps
 
 
+def resume_journal(message):
+    """Le message pour la console, sans les 2 Ko de signature."""
+    if "signature" in message:
+        message = {**message, "signature": f"<{message['signature'].get('dimension')} nombres>"}
+    return json.dumps(message, ensure_ascii=False)
+
+
 def lire_messages(corps):
     """Accepte un objet JSON seul ou plusieurs objets, un par ligne (JSON Lines)."""
     texte = corps.decode("utf-8").strip()
@@ -129,6 +143,7 @@ def lire_messages(corps):
 
 class Gestionnaire(BaseHTTPRequestHandler):
     station = None
+    registre = None  # registre des navires (registre.py), None avec --sans-registre
     boite = None  # chemin du fichier SQLite de la boîte d'envoi du drone (option --boite)
 
     def log_message(self, format, *args):
@@ -159,6 +174,8 @@ class Gestionnaire(BaseHTTPRequestHandler):
             print("liaison simulée : COUPÉE (les messages du drone sont refusés)" if coupee
                   else "liaison simulée : rétablie")
             return self._repondre(200, {"liaison_coupee": coupee}, cors=True)
+        if urlsplit(self.path).path.startswith("/registre/"):
+            return self._modifier_registre(urlsplit(self.path).path)
         if self.path != "/message":
             return self._repondre(404, {"erreur": "route inconnue"})
         if self.station.liaison_coupee:
@@ -181,8 +198,11 @@ class Gestionnaire(BaseHTTPRequestHandler):
                 return self._repondre(400, {"erreur": "message hors contrat", "message": numero,
                                             "details": erreurs})
         for message in messages:
+            if message["genre"] == "alerte" and self.registre is not None:
+                # La station ajoute la fiche du registre au message, pour que la page l'affiche avec l'alerte.
+                message = {**message, "registre": self.registre.enregistrer_alerte(message)}
             self.station.ajouter(message)
-            print(f"reçu   : {json.dumps(message, ensure_ascii=False)}")
+            print(f"reçu   : {resume_journal(message)}")
         return self._repondre(200, {"recus": len(messages)})
 
     def do_OPTIONS(self):
@@ -199,6 +219,8 @@ class Gestionnaire(BaseHTTPRequestHandler):
             return self._flux()
         if chemin == "/messages":
             return self._messages_depuis(urlsplit(self.path).query)
+        if chemin == "/registre" or chemin.startswith("/registre/"):
+            return self._lire_registre(chemin)
         if chemin == "/boite":
             genre = parse_qs(urlsplit(self.path).query).get("genre", [""])[0]
             genre = genre if genre in ("alerte", "decision", "etat") else None
@@ -209,6 +231,57 @@ class Gestionnaire(BaseHTTPRequestHandler):
         if fichier.parent != PAGE or not fichier.is_file() or fichier.suffix not in TYPES_FICHIERS:
             return self._repondre(404, {"erreur": "fichier introuvable"})
         self._repondre(200, fichier.read_bytes(), TYPES_FICHIERS[fichier.suffix])
+
+    def _lire_registre(self, chemin):
+        if self.registre is None:
+            return self._repondre(404, {"erreur": "serveur lancé sans registre"}, cors=True)
+        if chemin == "/registre":
+            return self._repondre(200, {"navires": self.registre.lister()}, cors=True)
+        try:
+            return self._repondre(200, self.registre.detail(int(chemin.split("/")[2])), cors=True)
+        except (ValueError, IndexError):
+            return self._repondre(404, {"erreur": "fiche inconnue"}, cors=True)
+        except RefusRegistre as refus:
+            return self._repondre(404, {"erreur": str(refus)}, cors=True)
+
+    def _modifier_registre(self, chemin):
+        """Changements faits par un contrôleur depuis la page. Corps : un objet JSON avec au moins "qui"."""
+        if self.registre is None:
+            return self._repondre(404, {"erreur": "serveur lancé sans registre"})
+        morceaux = chemin.strip("/").split("/")
+        try:
+            numero = int(morceaux[1])
+            corps = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+            if not isinstance(corps, dict):
+                raise ValueError("objet JSON attendu")
+        except (ValueError, IndexError, UnicodeDecodeError) as erreur:
+            return self._repondre(400, {"erreur": f"requête illisible : {erreur}"})
+        action = morceaux[2] if len(morceaux) > 2 else ""
+        try:
+            if action == "":
+                changements = corps.get("changements")
+                if not isinstance(changements, dict):
+                    raise RefusRegistre("« changements » : objet attendu")
+                fiche = self.registre.modifier(numero, changements, corps.get("qui"))
+            elif action == "fusionner":
+                avec = corps.get("avec")
+                if not isinstance(avec, int) or isinstance(avec, bool):
+                    raise RefusRegistre("« avec » : numéro de fiche attendu")
+                fiche = self.registre.fusionner(numero, avec, corps.get("qui"))
+            elif action == "detacher":
+                observation = corps.get("observation")
+                if not isinstance(observation, int) or isinstance(observation, bool):
+                    raise RefusRegistre("« observation » : numéro d'observation attendu")
+                fiche = self.registre.detacher(observation, corps.get("qui"))
+            elif action == "supprimer":
+                self.registre.supprimer(numero, corps.get("qui"))
+                fiche = None
+            else:
+                return self._repondre(404, {"erreur": "route inconnue"})
+        except RefusRegistre as refus:
+            return self._repondre(400, {"erreur": str(refus)})
+        print(f"registre : fiche n° {numero}, {action or 'modification'} par {corps.get('qui')}")
+        return self._repondre(200, {"ok": True, "fiche": fiche})
 
     def _messages_depuis(self, requete):
         """Messages reçus à partir du numéro ?depuis=N. Sert à la page quand le flux en direct ne passe pas
@@ -292,6 +365,9 @@ def main():
     parser.add_argument("--boite", metavar="FICHIER",
                         help="boîte d'envoi SQLite du drone à afficher sur la page (démonstration sur un seul "
                              "ordinateur : le même fichier que `python -m chaine --boite FICHIER`)")
+    parser.add_argument("--registre", metavar="FICHIER", default=str(DOSSIER / "registre" / "registre.db"),
+                        help="registre des navires (SQLite), par défaut registre/registre.db")
+    parser.add_argument("--sans-registre", action="store_true", help="ne pas tenir de registre des navires")
     args = parser.parse_args()
 
     journal = None
@@ -301,6 +377,7 @@ def main():
 
     Gestionnaire.station = Station(journal)
     Gestionnaire.boite = Path(args.boite).resolve() if args.boite else None
+    Gestionnaire.registre = None if args.sans_registre else Registre(args.registre)
     if ":" in args.hote:
         serveur = ServeurDoublePile((args.hote, args.port), Gestionnaire)
     else:
@@ -317,6 +394,8 @@ def main():
         print(f"Journal     : {journal}")
     if Gestionnaire.boite:
         print(f"Boîte       : {Gestionnaire.boite} (lue en lecture seule)")
+    if Gestionnaire.registre:
+        print(f"Registre    : {Gestionnaire.registre.chemin}")
     try:
         serveur.serve_forever()
     except KeyboardInterrupt:

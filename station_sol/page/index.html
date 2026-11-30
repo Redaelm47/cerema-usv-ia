@@ -80,6 +80,70 @@
       <p id="boite-indispo" class="vide"></p>
     </section>
 
+    <section id="registre" class="carte registre" aria-label="Registre des navires" hidden>
+      <div class="boite-tete">
+        <div>
+          <h2>Registre des navires <span id="nb-registre" class="compteur">0</span></h2>
+          <p class="boite-explication">Une fiche par navire, avec ses signatures visuelles envoyées par le drone.
+            Immatriculation lue ou ressemblance sûre (≥ 90 %) : l'alerte rejoint la fiche du navire, et un rattachement
+            faux se détache d'un clic. Ressemblance probable (85 à 90 %) : nouvelle fiche à vérifier.</p>
+        </div>
+        <label class="qui">Contrôleur
+          <input id="registre-qui" type="text" maxlength="80" placeholder="votre nom" autocomplete="name">
+        </label>
+      </div>
+      <div class="registre-corps">
+        <div class="defilement">
+          <table class="registre-table">
+            <thead><tr><th>N°</th><th>Immatriculation</th><th>Nom</th><th>Type</th><th>Statut</th><th>Alertes</th>
+              <th>Signature</th><th>Dernière vue</th><th>Rattachement</th></tr></thead>
+            <tbody id="registre-lignes"></tbody>
+          </table>
+          <p id="registre-vide" class="vide">Aucun navire dans le registre : il se remplit avec les alertes du drone.</p>
+        </div>
+        <aside class="fiche-panneau">
+          <p id="registre-aide" class="vide">Cliquer sur un navire pour ouvrir sa fiche.</p>
+          <div id="fiche" hidden>
+            <div class="fiche-tete">
+              <h3 id="fiche-titre">Fiche</h3>
+              <button id="fiche-fermer" type="button" class="bouton-discret" aria-label="Fermer la fiche">Fermer</button>
+            </div>
+            <p id="fiche-resume" class="detail"></p>
+            <p class="etiquette">Empreinte visuelle · <span id="fiche-signature"></span></p>
+            <canvas id="fiche-empreinte" class="empreinte" height="56"></canvas>
+            <p id="fiche-ressemble" class="a-verifier bloc" hidden></p>
+            <form id="fiche-formulaire" class="formulaire">
+              <label>Immatriculation <input id="fiche-immatriculation" type="text" maxlength="40"></label>
+              <label>Statut
+                <select id="fiche-statut">
+                  <option value="nouveau">Nouveau</option>
+                  <option value="connu">Connu</option>
+                  <option value="a_surveiller">À surveiller</option>
+                  <option value="en_infraction">En infraction</option>
+                </select>
+              </label>
+              <label>Nom du navire <input id="fiche-nom" type="text" maxlength="200"></label>
+              <label>Propriétaire <input id="fiche-proprietaire" type="text" maxlength="200"></label>
+              <label>Port d'attache <input id="fiche-port_attache" type="text" maxlength="200"></label>
+              <label class="large">Notes <textarea id="fiche-notes" rows="3" maxlength="2000"></textarea></label>
+              <button type="submit" class="bouton retablir large">Enregistrer la fiche</button>
+            </form>
+            <div class="fiche-actions">
+              <label>Même navire que la fiche n°
+                <input id="fiche-avec" type="number" min="1" step="1" class="court"></label>
+              <button id="fiche-fusionner" type="button" class="bouton-discret">Fusionner</button>
+              <button id="fiche-supprimer" type="button" class="bouton">Supprimer la fiche</button>
+            </div>
+            <p id="registre-message" class="registre-message"></p>
+            <h3 class="sous-titre-fiche">Observations (une par alerte du drone)</h3>
+            <ol id="fiche-observations" class="historique observations"></ol>
+            <h3 class="sous-titre-fiche">Historique</h3>
+            <ol id="fiche-historique" class="historique"></ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <div class="colonnes">
       <section class="carte">
         <h2>Alertes <span id="nb-alertes" class="compteur">0</span></h2>
@@ -110,5 +174,6 @@
   </main>
 
   <script src="app.js"></script>
+  <script src="registre.js"></script>
 </body>
 </html>

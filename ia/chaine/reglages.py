@@ -26,6 +26,14 @@ class Reglages:
     intervalle_essais_s: float = 0.4    # entre deux essais du même expert sur le même navire
     croissance_nouvel_essai_type: float = 1.5  # type hésitant : nouvel essai si le navire a grossi d'autant
     max_approches: int = 1              # pas de seconde approche sur le même navire
+    # Collecte d'empreintes (ré-identification, avec --reid) : hors de la file des experts, dès que le navire est
+    # assez gros, quelques vues espacées dont la moyenne part avec l'alerte. Étude du 30/11/2026 sur la scène
+    # Blender : la moyenne de 4 vues reconnaît 77 % des paires du même navire à 0,90 contre 3,5 % pour une vue,
+    # sans confusion ; entre 48 et 64 px l'empreinte vaut presque celle prise plus gros.
+    largeur_min_empreinte_px: float = 48.0
+    intervalle_empreinte_s: float = 0.5   # entre deux vues d'une même piste
+    vues_empreinte: int = 4               # au-delà, le gain est faible (82 % à 8 vues) et le coût double
+    empreintes_par_image: int = 1         # au plus un calcul de plus par image, quel que soit le nombre de navires
 
     # Filtre qualité
     nettete_min: float = 40.0           # variance du laplacien en dessous de laquelle l'image est floue
