@@ -227,6 +227,68 @@ function interroger() {
   tour();
 }
 
+// Boîte d'envoi du drone : la station lit le fichier SQLite (serveur.py --boite) et simule la coupure de liaison.
+const LIBELLES_STATUTS = { en_attente: "en attente", envoye: "accusé", refuse: "refusé", remplace: "périmé" };
+let liaisonCoupee = false;
+
+function rendreBoite(b) {
+  liaisonCoupee = b.liaison_coupee;
+  const badge = $("boite-liaison");
+  badge.textContent = liaisonCoupee ? "liaison coupée (simulation)" : "liaison active";
+  badge.className = "badge-liaison " + (liaisonCoupee ? "coupee" : "ok");
+  $("boite-bouton").textContent = liaisonCoupee ? "Rétablir la liaison" : "Couper la liaison";
+  $("boite-bouton").classList.toggle("retablir", liaisonCoupee);
+  $("boite").classList.toggle("coupee", liaisonCoupee);
+
+  $("boite-contenu").hidden = !b.disponible;
+  $("boite-indispo").hidden = b.disponible;
+  if (!b.disponible) {
+    $("boite-indispo").textContent = b.raison === "serveur lancé sans --boite"
+      ? "Pour voir la boîte : python serveur.py --boite ../ia/runs/boite.db, et la chaîne avec --boite sur le même fichier."
+      : `Boîte indisponible : ${b.raison}${b.fichier ? ` (${b.fichier})` : ""}.`;
+    return;
+  }
+  const c = b.compteurs;
+  const attente = $("boite-attente");
+  attente.textContent = c.en_attente;
+  attente.className = "valeur " + (c.en_attente > 0 ? "attention" : "");
+  const g = b.en_attente_par_genre;
+  const morceaux = [["alerte", "alerte"], ["decision", "décision"], ["etat", "état"]]
+    .filter(([cle]) => g[cle]).map(([cle, nom]) => `${g[cle]} ${nom}${g[cle] > 1 ? "s" : ""}`);
+  $("boite-attente-detail").textContent = morceaux.join(" · ");
+  $("boite-envoyes").textContent = c.envoye;
+  $("boite-remplaces").textContent = c.remplace;
+  $("boite-refuses").textContent = c.refuse;
+  const cellule = (titre, classe, ...enfants) => {
+    const td = el("td", classe, ...enfants);
+    td.dataset.titre = titre;
+    return td;
+  };
+  $("boite-lignes").replaceChildren(...b.derniers.map((l) => el("tr", null,
+    cellule("N°", "num", l.id),
+    cellule("Genre", null, el("span", `genre-boite g-${l.genre}`, l.genre)),
+    cellule("Statut", null, el("span", `badge statut ${l.statut}`, LIBELLES_STATUTS[l.statut] ?? l.statut)),
+    cellule("Écrit il y a", "num", l.age_s < 60 ? `${Math.round(l.age_s)} s` : `${Math.round(l.age_s / 60)} min`))));
+  $("boite-fichier").textContent = `Lue directement dans ${b.fichier} (démonstration sur un seul ordinateur).`;
+}
+
+function surveillerBoite() {
+  const actualiser = async () => {
+    try {
+      rendreBoite(await (await fetch(`${SERVEUR}/boite`, { cache: "no-store" })).json());
+    } catch (erreur) { /* serveur injoignable : l'indicateur de connexion le dit déjà */ }
+  };
+  const tour = async () => { await actualiser(); setTimeout(tour, 1000); };
+  $("boite-bouton").addEventListener("click", async () => {
+    try {
+      await fetch(`${SERVEUR}/liaison?coupee=${liaisonCoupee ? 0 : 1}`, { method: "POST" });
+    } catch (erreur) { /* réessayer au prochain clic */ }
+    actualiser();
+  });
+  tour();
+}
+
 vider();
 rendre();
 connecter();
+surveillerBoite();

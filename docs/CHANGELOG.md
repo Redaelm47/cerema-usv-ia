@@ -2,6 +2,10 @@
 
 Ce fichier répertorie les principales évolutions du projet.
 
+## 2026-11-30
+
+- Station sol : encart « Boîte d'envoi du drone » sur la page (`serveur.py --boite FICHIER`) avec compteurs en direct (en attente, accusés, états périmés, refusés) et dernières lignes de la base, et bouton qui simule une coupure de liaison, pour montrer qu'aucun message ne se perd.
+
 ## 2026-11-26
 
 - Boîte d'envoi SQLite (`ia/chaine/boite.py`, option `--boite`) : les messages vers la station sont gardés dans un fichier jusqu'à l'accusé de réception, même si la liaison coupe ou si le programme est relancé ; alertes d'abord, seul le dernier état compte pendant une coupure. Sans `--boite`, rien ne change.

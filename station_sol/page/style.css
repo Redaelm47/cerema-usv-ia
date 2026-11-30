@@ -141,6 +141,36 @@ td .raison { display: block; color: var(--discret); font-size: .8rem; }
 .journal .genre.decision { color: var(--accent); }
 .journal .genre.etat { color: var(--discret); }
 
+/* Boîte d'envoi du drone */
+.boite { transition: border-color .3s; }
+.boite.coupee { border-color: var(--danger); }
+.boite-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.boite-tete h2 { flex-wrap: wrap; }
+.boite-explication { margin: -.4rem 0 .75rem; color: var(--discret); font-size: .85rem; max-width: 60ch; }
+.badge-liaison { font-size: .75rem; font-weight: 600; padding: .05rem .5rem; border-radius: 999px; }
+.badge-liaison.ok { color: var(--ok); background: var(--ok-fond); }
+.badge-liaison.coupee { color: #fff; background: var(--danger); animation: clignote 1.2s ease-in-out infinite; }
+@keyframes clignote { 50% { opacity: .55; } }
+.bouton {
+  font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer;
+  padding: .45rem .9rem; border-radius: 8px;
+  border: 1px solid var(--danger); color: var(--danger); background: transparent;
+}
+.bouton:hover { background: var(--fond); }
+.bouton.retablir { border-color: var(--ok); color: var(--ok); }
+.boite-compteurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .75rem; margin-bottom: .75rem; }
+.boite-compteurs .tuile { background: var(--fond); }
+.detail { color: var(--discret); font-size: .78rem; }
+.boite-table .genre-boite { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: .85rem; }
+.boite-table .genre-boite.g-alerte { color: var(--ok); }
+.boite-table .genre-boite.g-decision { color: var(--accent); }
+.boite-table .genre-boite.g-etat { color: var(--discret); }
+.badge.statut.en_attente { color: var(--attention); background: var(--attention-fond); }
+.badge.statut.envoye { color: var(--ok); background: var(--ok-fond); }
+.badge.statut.refuse { color: var(--danger); }
+.badge.statut.remplace { color: var(--discret); text-decoration: line-through; }
+.boite-fichier { margin: .5rem 0 0; color: var(--discret); font-size: .75rem; word-break: break-all; }
+
 /* Écran étroit (téléphone) : marges réduites, tuiles sur deux colonnes, tableau des navires en fiches. */
 @media (max-width: 600px) {
   header { padding: .7rem 1rem; padding-top: max(.7rem, env(safe-area-inset-top)); position: sticky; top: 0; z-index: 1; }
@@ -163,4 +193,7 @@ td .raison { display: block; color: var(--discret); font-size: .8rem; }
   td .raison { flex-basis: 100%; }
 
   .journal { max-height: 200px; font-size: .72rem; }
+
+  .boite-compteurs { grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .boite-tete .bouton { width: 100%; margin-bottom: .75rem; }
 }
