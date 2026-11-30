@@ -169,6 +169,20 @@ td .raison { display: block; color: var(--discret); font-size: .8rem; }
 .badge.statut.envoye { color: var(--ok); background: var(--ok-fond); }
 .badge.statut.refuse { color: var(--danger); }
 .badge.statut.remplace { color: var(--discret); text-decoration: line-through; }
+.filtres-boite { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
+.filtre {
+  font: inherit; font-size: .82rem; cursor: pointer; padding: .2rem .7rem; border-radius: 999px;
+  border: 1px solid var(--bord); background: transparent; color: var(--discret);
+}
+.filtre.actif { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.ligne-boite { cursor: pointer; }
+.ligne-boite:hover td, .ligne-boite.ouverte td { background: var(--fond); }
+.contenu-boite { font-size: .85rem; }
+.ligne-detail td { padding-top: 0; }
+.detail-boite pre {
+  margin: 0; padding: .6rem .8rem; border-radius: 6px; background: var(--fond);
+  font: .78rem/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-word;
+}
 .boite-fichier { margin: .5rem 0 0; color: var(--discret); font-size: .75rem; word-break: break-all; }
 
 /* Écran étroit (téléphone) : marges réduites, tuiles sur deux colonnes, tableau des navires en fiches. */

@@ -77,7 +77,7 @@ class Station:
 STATUTS_BOITE = {0: "en_attente", 1: "envoye", 2: "refuse", 3: "remplace"}  # comme ia/chaine/boite.py
 
 
-def lire_boite(chemin, derniers=8):
+def lire_boite(chemin, derniers=15, genre=None):
     """Compteurs et dernières lignes de la boîte d'envoi du drone, lue en lecture seule.
 
     Pour la démonstration sur un seul ordinateur : la station lit directement le fichier SQLite que la chaîne
@@ -95,8 +95,9 @@ def lire_boite(chemin, derniers=8):
                 compteurs[STATUTS_BOITE.get(statut, str(statut))] = nombre
             attente_par_genre = dict(base.execute(
                 "SELECT genre, COUNT(*) FROM messages WHERE statut = 0 GROUP BY genre"))
-            lignes = base.execute("SELECT id, cree_le, genre, statut FROM messages ORDER BY id DESC LIMIT ?",
-                                  (derniers,)).fetchall()
+            filtre = "WHERE genre = ?" if genre else ""
+            lignes = base.execute(f"SELECT id, cree_le, genre, statut, corps FROM messages {filtre} ORDER BY id DESC LIMIT ?",
+                                  ((genre,) if genre else ()) + (derniers,)).fetchall()
         finally:
             base.close()
     except sqlite3.Error as erreur:
@@ -105,8 +106,16 @@ def lire_boite(chemin, derniers=8):
     return {"disponible": True, "fichier": str(chemin), "compteurs": compteurs,
             "en_attente_par_genre": attente_par_genre,
             "derniers": [{"id": i, "age_s": round(maintenant - cree_le, 1), "genre": genre,
-                          "statut": STATUTS_BOITE.get(statut, str(statut))}
-                         for i, cree_le, genre, statut in lignes]}
+                          "statut": STATUTS_BOITE.get(statut, str(statut)), "message": lire_corps(corps)}
+                         for i, cree_le, genre, statut, corps in lignes]}
+
+
+def lire_corps(corps):
+    """Le message tel qu'il est gardé dans la boîte (texte JSON), ou le texte brut s'il est illisible."""
+    try:
+        return json.loads(corps)
+    except (TypeError, json.JSONDecodeError):
+        return corps
 
 
 def lire_messages(corps):
@@ -191,8 +200,10 @@ class Gestionnaire(BaseHTTPRequestHandler):
         if chemin == "/messages":
             return self._messages_depuis(urlsplit(self.path).query)
         if chemin == "/boite":
-            return self._repondre(200, {**lire_boite(self.boite), "liaison_coupee": self.station.liaison_coupee},
-                                  cors=True)
+            genre = parse_qs(urlsplit(self.path).query).get("genre", [""])[0]
+            genre = genre if genre in ("alerte", "decision", "etat") else None
+            return self._repondre(200, {**lire_boite(self.boite, genre=genre),
+                                        "liaison_coupee": self.station.liaison_coupee}, cors=True)
         nom = "index.html" if chemin == "/" else chemin.lstrip("/")
         fichier = (PAGE / nom).resolve()
         if fichier.parent != PAGE or not fichier.is_file() or fichier.suffix not in TYPES_FICHIERS:
