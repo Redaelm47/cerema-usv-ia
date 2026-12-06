@@ -71,6 +71,8 @@ class Interne:
     batterie_debut_approche: float = 1.0
     consigne: dict[str, Any] | None = None    # dernière consigne d'approche
     deja_vu: Any = None                       # ré-identification : navire déjà signalé auquel celui-ci ressemble
+    empreintes: int = 0                       # vues d'empreinte collectées hors de la file des experts
+    derniere_empreinte: float | None = None   # date de la dernière
 
 
 @dataclass

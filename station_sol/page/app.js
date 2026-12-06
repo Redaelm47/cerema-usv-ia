@@ -123,6 +123,20 @@ function dejaVu(d) {
   return el("p", "deja-vu", "Déjà vu ? ", certitude, qui, sim, quand);
 }
 
+// Fiche du registre des navires où la station a rangé l'alerte (ajoutée par la station, pas par le drone).
+function ficheRegistre(r) {
+  if (!r || typeof r !== "object") return null;
+  const statuts = { nouveau: "nouveau", connu: "connu", a_surveiller: "à surveiller", en_infraction: "en infraction" };
+  const pourcentage = typeof r.ressemblance === "number" ? ` (${Math.round(r.ressemblance * 100)} %)` : "";
+  const comment = {
+    immatriculation: " · reconnue par l'immatriculation",
+    ressemblance: ` · reconnue par la ressemblance${pourcentage}`,
+  }[r.rattachement] ?? (r.ressemble_a ? ` · nouvelle fiche, ressemble à la fiche n° ${r.ressemble_a}${pourcentage} : à vérifier`
+    : " · nouvelle fiche");
+  return el("p", `fiche-alerte ${r.statut}`, "Registre : fiche n° ", r.numero, r.nom ? ` (${r.nom})` : "",
+    " · ", statuts[r.statut] ?? r.statut, comment);
+}
+
 function rendreAlertes() {
   const liste = $("alertes");
   liste.replaceChildren(...etat.alertes.slice().reverse().map((a, i) => {
@@ -137,6 +151,7 @@ function rendreAlertes() {
         a.immatriculation ? el("span", "immat", a.immatriculation) : "non lue", confiance),
       a.textes_lus && a.textes_lus.length ? el("p", null, "Texte lu sur la coque : ", a.textes_lus.join(", ")) : null,
       dejaVu(a.deja_vu),
+      ficheRegistre(a.registre),
       el("p", "raison", a.raison));
   }));
   alertesDejaVues = etat.alertes.length;
@@ -168,6 +183,7 @@ function rendreNavires() {
 function rendreJournal() {
   $("journal").replaceChildren(...etat.journal.slice().reverse().map((m) => {
     const { genre, t, ...reste } = m;
+    if (reste.signature) reste.signature = `<${reste.signature.dimension} nombres>`;
     return el("li", null, `${secondes(t).padStart(8)}  `, el("span", `genre ${genre}`, genre.padEnd(9)),
       JSON.stringify(reste));
   }));
@@ -227,6 +243,105 @@ function interroger() {
   tour();
 }
 
+// Boîte d'envoi du drone : la station lit le fichier SQLite (serveur.py --boite) et simule la coupure de liaison.
+const LIBELLES_STATUTS = { en_attente: "en attente", envoye: "accusé", refuse: "refusé", remplace: "périmé" };
+let liaisonCoupee = false;
+const lignesOuvertes = new Set();  // messages dont on affiche le contenu complet
+let filtreGenre = "";              // "" : tous les genres
+
+// Une phrase lisible pour chaque message de la boîte.
+function resumer(m) {
+  if (!m || typeof m !== "object") return String(m ?? "");
+  if (m.genre === "alerte") {
+    const immat = m.immatriculation ? `immatriculation ${m.immatriculation}` : "immatriculation non lue";
+    return `Navire n° ${m.id_piste} · ${types(m.types ?? [])} · ${immat}`;
+  }
+  if (m.genre === "decision") {
+    return `Navire n° ${m.id_piste} → ${LIBELLES_ACTIONS[m.action] ?? m.action} (${m.raison})`;
+  }
+  if (m.genre === "etat") {
+    const bat = typeof m.batterie === "number" ? `batterie ${pourcent(m.batterie)}` : "batterie ?";
+    return `${LIBELLES_MODES[m.mode] ?? m.mode} · ${bat} · ${m.navires_suivis} navire(s) suivi(s)`;
+  }
+  return JSON.stringify(m);
+}
+
+function rendreBoite(b) {
+  liaisonCoupee = b.liaison_coupee;
+  const badge = $("boite-liaison");
+  badge.textContent = liaisonCoupee ? "liaison coupée (simulation)" : "liaison active";
+  badge.className = "badge-liaison " + (liaisonCoupee ? "coupee" : "ok");
+  $("boite-bouton").textContent = liaisonCoupee ? "Rétablir la liaison" : "Couper la liaison";
+  $("boite-bouton").classList.toggle("retablir", liaisonCoupee);
+  $("boite").classList.toggle("coupee", liaisonCoupee);
+
+  $("boite-contenu").hidden = !b.disponible;
+  $("boite-indispo").hidden = b.disponible;
+  if (!b.disponible) {
+    $("boite-indispo").textContent = b.raison === "serveur lancé sans --boite"
+      ? "Pour voir la boîte : python serveur.py --boite ../ia/runs/boite.db, et la chaîne avec --boite sur le même fichier."
+      : `Boîte indisponible : ${b.raison}${b.fichier ? ` (${b.fichier})` : ""}.`;
+    return;
+  }
+  const c = b.compteurs;
+  const attente = $("boite-attente");
+  attente.textContent = c.en_attente;
+  attente.className = "valeur " + (c.en_attente > 0 ? "attention" : "");
+  const g = b.en_attente_par_genre;
+  const morceaux = [["alerte", "alerte"], ["decision", "décision"], ["etat", "état"]]
+    .filter(([cle]) => g[cle]).map(([cle, nom]) => `${g[cle]} ${nom}${g[cle] > 1 ? "s" : ""}`);
+  $("boite-attente-detail").textContent = morceaux.join(" · ");
+  $("boite-envoyes").textContent = c.envoye;
+  $("boite-remplaces").textContent = c.remplace;
+  $("boite-refuses").textContent = c.refuse;
+  const cellule = (titre, classe, ...enfants) => {
+    const td = el("td", classe, ...enfants);
+    td.dataset.titre = titre;
+    return td;
+  };
+  $("boite-lignes").replaceChildren(...b.derniers.flatMap((l) => {
+    const ouverte = lignesOuvertes.has(l.id);
+    const ligne = el("tr", `ligne-boite ${ouverte ? "ouverte" : ""}`,
+      cellule("N°", "num", l.id),
+      cellule("Genre", null, el("span", `genre-boite g-${l.genre}`, l.genre)),
+      cellule("Contenu", "contenu-boite", resumer(l.message)),
+      cellule("Statut", null, el("span", `badge statut ${l.statut}`, LIBELLES_STATUTS[l.statut] ?? l.statut)),
+      cellule("Écrit il y a", "num", l.age_s < 60 ? `${Math.round(l.age_s)} s` : `${Math.round(l.age_s / 60)} min`));
+    ligne.title = "Cliquer pour voir le message complet";
+    ligne.addEventListener("click", () => {
+      if (ouverte) lignesOuvertes.delete(l.id); else lignesOuvertes.add(l.id);
+      rendreBoite(b);
+    });
+    if (!ouverte) return [ligne];
+    const detail = el("td", "detail-boite", el("pre", null, JSON.stringify(l.message, null, 2)));
+    detail.colSpan = 5;
+    return [ligne, el("tr", "ligne-detail", detail)];
+  }));
+  $("boite-fichier").textContent = `Lue directement dans ${b.fichier} (démonstration sur un seul ordinateur).`;
+}
+
+function surveillerBoite() {
+  const actualiser = async () => {
+    try {
+      rendreBoite(await (await fetch(`${SERVEUR}/boite?genre=${filtreGenre}`, { cache: "no-store" })).json());
+    } catch (erreur) { /* serveur injoignable : l'indicateur de connexion le dit déjà */ }
+  };
+  document.querySelectorAll(".filtre").forEach((bouton) => bouton.addEventListener("click", () => {
+    filtreGenre = bouton.dataset.genre;
+    document.querySelectorAll(".filtre").forEach((b) => b.classList.toggle("actif", b === bouton));
+    actualiser();
+  }));
+  const tour = async () => { await actualiser(); setTimeout(tour, 1000); };
+  $("boite-bouton").addEventListener("click", async () => {
+    try {
+      await fetch(`${SERVEUR}/liaison?coupee=${liaisonCoupee ? 0 : 1}`, { method: "POST" });
+    } catch (erreur) { /* réessayer au prochain clic */ }
+    actualiser();
+  });
+  tour();
+}
+
 vider();
 rendre();
 connecter();
+surveillerBoite();

@@ -72,6 +72,48 @@ Quand l'OCR lit un navire assez gros, la chaîne prend aussi sa signature et sa 
 
 Sans `--reid`, la chaîne se comporte exactement comme avant. Un test le vérifie.
 
+## Collecte d'empreintes (plusieurs vues dès 48 px)
+
+Étude du 30/11/2026 sur les recadrages de la scène Blender (`runs/reid_blender`, 8 pistes, 2 navires) :
+
+| Vues moyennées par piste | Paires du même navire >= 0,90 | >= 0,85 | Paires de navires différents >= 0,85 |
+|---|---|---|---|
+| 1 | 3,5 % | 29 % | 0 % |
+| 2 | 35 % | 83 % | 0 % |
+| 4 | 77 % | 96 % | 0 % |
+| 8 | 82 % | 97 % | 0 % |
+
+Entre 48 et 64 px, l'empreinte vaut presque celle prise entre 64 et 96 px (0,90 contre 0,92 en médiane avec les
+autres pistes du navire). Or l'empreinte n'était prise que par l'expert type (dès 64 px, 1 ou 2 essais, et la
+mémoire refusait toute vue sous 80 px) : la plupart des alertes partaient avec une vue, ou aucune.
+
+`Chaine._collecter_empreintes` prend donc des vues pendant la vie de la piste, hors de la file des experts : dès
+`largeur_min_empreinte_px` (48), une vue toutes les `intervalle_empreinte_s` (0,5 s), jusqu'à `vues_empreinte` (4)
+par piste, et `empreintes_par_image` (1) calcul au plus par image. L'expert type donne l'empreinte seule
+(`ExpertType.empreinte`, réseau figé sans tête de types) ; la mémoire accepte les vues dès 48 px. La moyenne des
+vues part avec l'alerte (champ `signature`, `vues`).
+
+Essai sur `scene-blender-01.mp4` : alertes avec empreinte 4 → 9 sur 10, fiches du registre 10 → 3, rattachements
+automatiques 0 → 7, tous justes (vérifiés à l'image). Coût : 27 vues sur 61 s de vidéo, soit environ 0,4 s sur le
+Mac M4 ; sur le Pi, de l'ordre de 0,2 à 0,4 s par vue (estimation, pas une mesure). Limites : deux navires très
+différents, scène de synthèse par beau temps ; deux navires du même modèle restent à mesurer.
+
+## Registre des navires de la station sol
+
+Avec `--reid`, chaque alerte porte aussi la signature visuelle du navire (champ `signature` : moyenne des vues de
+la piste, 768 float16 en base64, environ 2 Ko). La station sol la range dans son registre des navires, que les
+contrôleurs complètent (voir `station_sol/README.md`). Avant une mission, le registre revient à bord comme mémoire :
+
+```bash
+python -m chaine.outils.registre_vers_memoire ../station_sol/registre/registre.db runs/memoire
+python -m chaine --memoire-navires runs/memoire ...
+```
+
+Le registre distingue les niveaux : une ressemblance sûre (>= 0,90, avec la marge de 0,03) est rattachée
+automatiquement à la fiche du navire, et peut être détachée par un contrôleur ; une ressemblance probable crée une
+fiche « à vérifier ». Avec `--memoire-navires`, la mémoire est écrite après chaque alerte (écriture atomique : un
+arrêt brutal laisse l'ancienne version intacte).
+
 ## Contrat 3 : le champ `deja_vu`
 
 C'est un ajout facultatif à l'alerte, présent seulement quand il y a quelque chose à dire. La station sol accepte déjà les champs en plus, et un test le vérifie avec `station_sol/contrat.py`.
