@@ -492,7 +492,7 @@ const LABELS = { container: 'Porte-conteneurs', bulk: 'Vraquier', frigate: 'Fré
 const TYPES = { container: 'cargo', bulk: 'cargo', frigate: 'military', trawler: 'fishing', ferry: 'passenger', tug: 'tug', sailboat: 'sailboat', motorboat: 'motorboat' };
 const CRUISE = { container: [5.5, 7.5], bulk: [5, 6.5], frigate: [6, 8], trawler: [3, 5], ferry: [6.5, 8], tug: [4, 6], sailboat: [2.2, 3.5], motorboat: [5, 11] };
 
-export async function loadShipModels(base = '/models/') {
+export async function loadShipModels(base = 'models/') {
   let list;
   try {
     const r = await fetch(base + 'models.json');

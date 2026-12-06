@@ -52,5 +52,3 @@ Résultat attendu, par exemple :
 ```
 essai : alerte complète ; première décision à 6.6 s ; approches à [8.7] ; alertes [(40.3, 'complète', 'BR 521347', 'immatriculation lue')] ; doublons évités à [42.9] ; mémoire libre minimale 52 %
 ```
-
-Les essais et leurs résultats sont dans [`docs/resultats/demo_tuteur/`](../../../docs/resultats/demo_tuteur/).

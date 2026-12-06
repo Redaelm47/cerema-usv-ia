@@ -17,6 +17,12 @@ DIM = 768
 GENERATEUR = np.random.default_rng(0)
 
 
+def reinitialiser_hasard(graine=0):
+    """Repart du même tirage, pour qu'un test ne dépende pas des tests lancés avant lui."""
+    global GENERATEUR
+    GENERATEUR = np.random.default_rng(graine)
+
+
 def navire():
     """Apparence d'un navire : un vecteur aléatoire (en grande dimension, deux tirages sont presque orthogonaux)."""
     return normaliser(GENERATEUR.normal(size=DIM))

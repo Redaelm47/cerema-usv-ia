@@ -11,6 +11,5 @@ Architecture retenue pour 2026 : [docs/architecture_vision_embarquee.pdf](../doc
 - [chaine](chaine) : décision et experts qualité, type, immatriculation (OCR), approche, ré-identification (partie 2)
 - [embarque](embarque) : le programme complet qui tourne sur le Pi
 - [simulateur](simulateur) : simulateur 3D du Goulet et de la rade de Brest, vus depuis la caméra du drone, pour tester la chaîne de bout en bout (détection, alerte, approche) par tous les temps
-- [scene_blender](scene_blender) : vidéos de test rendues avec Blender
 - [detection](detection) : entraînement du détecteur (modèles best4, tests de dégradation)
 - [raspberry_pi](raspberry_pi) : montage des caméras et déploiement sur le Raspberry Pi

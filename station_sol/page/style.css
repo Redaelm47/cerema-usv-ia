@@ -141,6 +141,96 @@ td .raison { display: block; color: var(--discret); font-size: .8rem; }
 .journal .genre.decision { color: var(--accent); }
 .journal .genre.etat { color: var(--discret); }
 
+/* Boîte d'envoi du drone */
+.boite { transition: border-color .3s; }
+.boite.coupee { border-color: var(--danger); }
+.boite-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.boite-tete h2 { flex-wrap: wrap; }
+.boite-explication { margin: -.4rem 0 .75rem; color: var(--discret); font-size: .85rem; max-width: 60ch; }
+.badge-liaison { font-size: .75rem; font-weight: 600; padding: .05rem .5rem; border-radius: 999px; }
+.badge-liaison.ok { color: var(--ok); background: var(--ok-fond); }
+.badge-liaison.coupee { color: #fff; background: var(--danger); animation: clignote 1.2s ease-in-out infinite; }
+@keyframes clignote { 50% { opacity: .55; } }
+.bouton {
+  font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer;
+  padding: .45rem .9rem; border-radius: 8px;
+  border: 1px solid var(--danger); color: var(--danger); background: transparent;
+}
+.bouton:hover { background: var(--fond); }
+.bouton.retablir { border-color: var(--ok); color: var(--ok); }
+.boite-compteurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .75rem; margin-bottom: .75rem; }
+.boite-compteurs .tuile { background: var(--fond); }
+.detail { color: var(--discret); font-size: .78rem; }
+.boite-table .genre-boite { font-family: ui-monospace, Consolas, monospace; font-weight: 700; font-size: .85rem; }
+.boite-table .genre-boite.g-alerte { color: var(--ok); }
+.boite-table .genre-boite.g-decision { color: var(--accent); }
+.boite-table .genre-boite.g-etat { color: var(--discret); }
+.badge.statut.en_attente { color: var(--attention); background: var(--attention-fond); }
+.badge.statut.envoye { color: var(--ok); background: var(--ok-fond); }
+.badge.statut.refuse { color: var(--danger); }
+.badge.statut.remplace { color: var(--discret); text-decoration: line-through; }
+.filtres-boite { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
+.filtre {
+  font: inherit; font-size: .82rem; cursor: pointer; padding: .2rem .7rem; border-radius: 999px;
+  border: 1px solid var(--bord); background: transparent; color: var(--discret);
+}
+.filtre.actif { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.ligne-boite { cursor: pointer; }
+.ligne-boite:hover td, .ligne-boite.ouverte td { background: var(--fond); }
+.contenu-boite { font-size: .85rem; }
+.ligne-detail td { padding-top: 0; }
+.detail-boite pre {
+  margin: 0; padding: .6rem .8rem; border-radius: 6px; background: var(--fond);
+  font: .78rem/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-word;
+}
+.boite-fichier { margin: .5rem 0 0; color: var(--discret); font-size: .75rem; word-break: break-all; }
+
+/* Registre des navires */
+.registre-corps { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 1000px) { .registre-corps { grid-template-columns: 1fr; } }
+.qui { display: flex; flex-direction: column; gap: .2rem; font-size: .8rem; color: var(--discret); }
+input, select, textarea {
+  font: inherit; font-size: .9rem; color: var(--texte); background: var(--carte);
+  border: 1px solid var(--bord); border-radius: 6px; padding: .35rem .5rem; width: 100%;
+}
+.ligne-registre { cursor: pointer; }
+.ligne-registre:hover td, .ligne-registre.ouverte td { background: var(--fond); }
+.statut-navire.nouveau { color: var(--discret); }
+.statut-navire.connu { color: var(--ok); background: var(--ok-fond); }
+.statut-navire.a_surveiller { color: var(--attention); background: var(--attention-fond); }
+.statut-navire.en_infraction { color: #fff; background: var(--danger); }
+.a-verifier { color: var(--attention); font-size: .82rem; display: block; }
+.auto { color: var(--accent); font-size: .82rem; display: block; }
+.observation.ressemblance strong { color: var(--accent); }
+.observation.detachee strong { color: var(--attention); }
+.bouton-discret.petit { font-size: .75rem; padding: .1rem .5rem; }
+.a-verifier.bloc { background: var(--attention-fond); border-radius: 6px; padding: .4rem .6rem; margin: .4rem 0; }
+.fiche-panneau { border: 1px solid var(--bord); border-radius: 8px; padding: .8rem; background: var(--fond); }
+.fiche-panneau .vide { margin: 0; }
+.fiche-tete { display: flex; justify-content: space-between; align-items: center; }
+.fiche-tete h3 { margin: 0; font-size: 1rem; }
+.empreinte { width: 100%; height: 56px; display: block; background: var(--carte); border-radius: 6px; margin: .25rem 0 .5rem; }
+.formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .75rem; margin-top: .5rem; }
+.formulaire label { display: flex; flex-direction: column; gap: .15rem; font-size: .8rem; color: var(--discret); }
+.formulaire .large { grid-column: 1 / -1; }
+.fiche-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; margin-top: .75rem; }
+.fiche-actions label { display: flex; flex-direction: column; gap: .15rem; font-size: .8rem; color: var(--discret); }
+.court { width: 6rem; }
+.bouton-discret {
+  font: inherit; font-size: .85rem; cursor: pointer; padding: .35rem .8rem; border-radius: 8px;
+  border: 1px solid var(--bord); background: var(--carte); color: var(--texte);
+}
+.registre-message { min-height: 1.2em; margin: .5rem 0 0; font-size: .85rem; }
+.registre-message.erreur { color: var(--danger); }
+.registre-message.ok { color: var(--ok); }
+.sous-titre-fiche { font-size: .9rem; margin: .8rem 0 .3rem; }
+.historique { list-style: none; margin: 0; padding: 0; max-height: 180px; overflow-y: auto; font-size: .8rem; }
+.historique li { padding: .2rem 0; border-bottom: 1px dashed var(--bord); }
+.historique .quand, .historique .details { color: var(--discret); }
+.alerte .fiche-alerte { font-size: .85rem; font-weight: 600; color: var(--discret); }
+.alerte .fiche-alerte.a_surveiller { color: var(--attention); }
+.alerte .fiche-alerte.en_infraction { color: var(--danger); }
+
 /* Écran étroit (téléphone) : marges réduites, tuiles sur deux colonnes, tableau des navires en fiches. */
 @media (max-width: 600px) {
   header { padding: .7rem 1rem; padding-top: max(.7rem, env(safe-area-inset-top)); position: sticky; top: 0; z-index: 1; }
@@ -163,4 +253,9 @@ td .raison { display: block; color: var(--discret); font-size: .8rem; }
   td .raison { flex-basis: 100%; }
 
   .journal { max-height: 200px; font-size: .72rem; }
+
+  .boite-compteurs { grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .boite-tete .bouton { width: 100%; margin-bottom: .75rem; }
+  .qui { width: 100%; }
+  .formulaire { grid-template-columns: 1fr; }
 }

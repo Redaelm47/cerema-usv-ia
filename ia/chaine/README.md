@@ -2,7 +2,7 @@
 
 La partie « décision et experts » de la démonstration (voir `docs/repartition_travail.pdf`) : fiche navire, décideur à règles, garde-fous, quatre experts, journal et messages vers la station sol. Elle reçoit les observations du suivi (contrat 1), tient une fiche par navire (contrat 2) et envoie alertes, décisions et état du drone (contrat 3). Aucune étape n'attend un humain.
 
-Le fonctionnement interne et les raisons des choix sont dans `ARCHITECTURE.md` ; la scène Blender de test dans `ia/scene_blender/`.
+Le fonctionnement interne et les raisons des choix sont dans `ARCHITECTURE.md` ; la vidéo de test rendue avec Blender est `data/scene-blender-01.mp4`.
 
 La caméra et le suivi sont dans `ia/suivi`, le tableau de bord dans `station_sol`, et le programme qui enchaîne le tout dans `ia/embarque` : voir `ia/INTERFACES.md`. Le suivi de remplacement d'origine (YOLO + ByteTrack d'Ultralytics, dans `sources.py`) reste disponible avec `python3 -m chaine --video` ; il sert au zoom de l'approche simulée.
 
@@ -17,7 +17,7 @@ python3 -m chaine.outils.telecharger_modeles          # une fois, 100 Mo dans ch
 python3 -m chaine                                     # scénario simulé, experts factices, aucune dépendance
 python3 -m chaine --video ../data/bateau-peche-dingle.webm --largeur-vue 960 --seuil-ocr 200 \
                   --sortie runs/dingle-annotee.mp4    # vidéo, vrais experts
-python3 -m unittest discover -s chaine/tests -t .     # 222 tests
+python3 -m unittest discover -s chaine/tests -t .     # 234 tests
 ```
 
 Chaque lancement écrit le journal des décisions dans `runs/journal.jsonl` et les messages du contrat 3 dans `runs/messages.jsonl` (dossier non versionné). Options utiles :
@@ -153,7 +153,7 @@ Ce qui passe encore : le phare et les vagues déferlantes de Dingle quand la vid
 
 **Sur la vidéo Dingle** (1080p, 960 images) : une piste stable ; le type donné est « vedette », à tort (c'est un petit bateau de pêche vu de l'arrière, au crépuscule) ; approche, six lectures sans immatriculation française, alerte partielle. Avec une immatriculation incrustée (`outils/incruster_immatriculation.py`) : alerte complète après deux lectures concordantes.
 
-**Sur la scène Blender** (`ia/scene_blender`, 30 s, 2028 x 1520, mer formée, caméra qui roule) :
+**Sur la scène Blender** (`data/scene-blender-01.mp4`, 30 s, 2028 x 1520, mer formée, caméra qui roule) :
 
 ```
 python3 -m chaine --video ../data/scene-blender-01.mp4 --sans-zoom --seuil-ocr 300 --sortie runs/blender-annotee.mp4
