@@ -3,7 +3,7 @@
 Aucune étape n'attend un humain : chaque image est traitée jusqu'au bout avec ce que l'on sait.
 """
 import time
-from typing import TYPE_CHECKING, Any, Iterable, Protocol
+from typing import TYPE_CHECKING, Any, Callable, Iterable, Protocol
 
 from . import contrats
 from .decideur import TYPE_IMAGE_REJETEE, Action, actualiser_etat, decider
@@ -40,6 +40,9 @@ class Chaine:
                  reid: "MemoireNavires | None" = None):
         self.experts = {e.nom: e for e in experts}
         self.reid = reid  # mémoire des navires déjà signalés ; None : pas de ré-identification
+        # Appelée après chaque alerte qui change la mémoire : l'écrire sur disque tout de suite, pour qu'une
+        # patrouille coupée (batterie, plantage) ne perde pas les navires déjà signalés. None : pas d'écriture.
+        self.sauver_reid: "Callable[[], None] | None" = None
         self.reglages = reglages or Reglages()
         self.journal = journal or Journal()
         self.emetteur = emetteur or EmetteurMemoire()
@@ -76,6 +79,7 @@ class Chaine:
                     expert_lance = self._lancer_expert(t, fiche, action, raison, image, contexte)
             else:
                 self._alerter(t, fiche, action, raison)
+        self._collecter_empreintes(t, image, contexte)
         self._envoyer_etat(t, contexte)
 
     def cloturer(self, t: float) -> None:
@@ -285,15 +289,28 @@ class Chaine:
             return
         if lue:
             self._signalees[lue] = t
+        signature = self._signature_alerte(fiche)   # avant _memoriser, qui retire la piste de la mémoire
         deja_vu = self._memoriser(t, fiche, lue)
+        if self.reid is not None and self.sauver_reid is not None:
+            try:
+                self.sauver_reid()
+            except OSError as erreur:   # disque plein ou retiré : la mission continue, la mémoire reste en RAM
+                self._noter(t, fiche, "reidentification", f"mémoire des navires non écrite : {erreur}", reussi=False)
         alerte = contrats.message_alerte(t, fiche, complete, raison, self._textes_hors_format(fiche),
-                                         deja_vu.message() if deja_vu else None)
+                                         deja_vu.message() if deja_vu else None, signature)
         self.alertes.append(alerte)
         self.emetteur.envoyer(contrats.message_decision(t, fiche.id_piste, action.value, raison))
         self.emetteur.envoyer(alerte)
         self._noter(t, fiche, action.value, raison)
 
     # Ré-identification
+
+    def _signature_alerte(self, fiche: FicheNavire) -> dict[str, Any] | None:
+        """Signature visuelle jointe à l'alerte pour le registre de la station sol (avec --reid seulement)."""
+        if self.reid is None:
+            return None
+        from .reidentification import signature_message
+        return signature_message(self.reid.signatures(fiche.id_piste))
 
     def _pistes_visibles(self, sauf: int) -> set[int]:
         """Pistes vues pendant la vie de la piste `sauf` : deux navires vus en même temps sont deux navires,
@@ -313,6 +330,34 @@ class Chaine:
         largeur_image = image.shape[1] if image is not None else self.reglages.largeur_image_px
         return estimer_mesure(t, fiche.suivi.boite, largeur_image, self.reglages.champ_horizontal_deg,
                               contexte.position_m, contexte.cap_deg, contexte.distance_navire_m)
+
+    def _collecter_empreintes(self, t: float, image: Image, contexte: Contexte) -> None:
+        """Ré-identification : prend des vues d'empreinte pendant la vie de la piste, sans attendre l'expert type.
+
+        Dès `largeur_min_empreinte_px`, une vue toutes les `intervalle_empreinte_s`, jusqu'à `vues_empreinte` vues
+        par piste, et `empreintes_par_image` calculs au plus par image : hors de la file des experts, pour qu'une
+        piste courte ou un expert occupé ailleurs ne laisse pas partir l'alerte sans empreinte. La moyenne des
+        vues part avec l'alerte (`signature`), bien plus fiable qu'une vue seule."""
+        expert = self.experts.get("type")
+        if self.reid is None or image is None or not hasattr(expert, "empreinte"):
+            return
+        r = self.reglages
+        candidates = [f for f in self.fiches.values()
+                      if f.decision.etat in (Etat.CONFIRMEE, Etat.EN_APPROCHE) and f.suivi.derniere_vue == t
+                      and f.largeur_px >= r.largeur_min_empreinte_px
+                      and f.interne.empreintes < r.vues_empreinte
+                      and len(self.reid.signatures(f.id_piste)) < r.vues_empreinte
+                      and (f.interne.derniere_empreinte is None
+                           or t - f.interne.derniere_empreinte >= r.intervalle_empreinte_s - 1e-9)]
+        # Les pistes qui ont le moins de vues d'abord, puis les plus anciennes : ce sont elles qui risquent de partir
+        candidates.sort(key=lambda f: (len(self.reid.signatures(f.id_piste)), f.suivi.premiere_vue))
+        for fiche in candidates[:r.empreintes_par_image]:
+            fiche.interne.empreintes += 1
+            fiche.interne.derniere_empreinte = t
+            valeurs = expert.empreinte(fiche, image)
+            if valeurs and valeurs.get("signature") is not None:
+                self._reidentifier(t, fiche, valeurs["signature"], valeurs.get("largeur_recadrage") or fiche.largeur_px,
+                                   valeurs.get("couleur"), self._mesure(t, fiche, image, contexte))
 
     def _signature_de_pres(self, t: float, fiche: FicheNavire, image: Image, contexte: Contexte) -> None:
         """Le navire est assez gros pour être lu, donc assez gros pour une bonne signature : si la mémoire n'en a

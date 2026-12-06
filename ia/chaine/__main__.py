@@ -104,7 +104,7 @@ def derouler(source, reglages: Reglages, drone: DroneSimule, vrais_experts: bool
              boite: str | None = None) -> Chaine:
     """Fait tourner la chaîne sur une source d'observations (contrat 1) jusqu'à son épuisement.
 
-    `reid` : mémoire des navires (ré-identification), sauvée dans `memoire_navires` à la fin si donné.
+    `reid` : mémoire des navires (ré-identification), sauvée dans `memoire_navires` après chaque alerte et à la fin.
     Avec les experts factices, aucune signature n'est calculée : la ré-identification ne voit rien.
     `boite` : fichier SQLite de la boîte d'envoi pour les messages vers http(s).
     `afficher_direct` : fenêtre OpenCV (ordinateur). `direct` : flux binaire où écrire les images annotées
@@ -124,6 +124,8 @@ def derouler(source, reglages: Reglages, drone: DroneSimule, vrais_experts: bool
     chemin_journal, journal = journal, Journal(journal)
     emetteur = Emetteurs([creer_emetteur(adresse, boite) for adresse in messages])
     chaine = Chaine(experts, reglages, journal, emetteur, drone, reid=reid)
+    if reid is not None and memoire_navires:
+        chaine.sauver_reid = lambda: reid.sauver(memoire_navires)   # après chaque alerte, pas seulement à la fin
     video_annotee = fenetre = None
     if sortie:
         from .affichage import VideoAnnotee
