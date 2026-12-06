@@ -1,3 +1,6 @@
+import getpass
+import os
+
 import paramiko
 import time
 import sys
@@ -13,7 +16,8 @@ args = parser.parse_args()
 
 hostname = "cerema-pi.local"
 username = "pi"
-password = "cerema"
+# Le mot de passe du Pi ne doit pas être dans le dépôt (public) : variable PI_MOT_DE_PASSE, sinon demandé.
+password = os.environ.get("PI_MOT_DE_PASSE") or getpass.getpass(f"Mot de passe de {username}@{hostname} : ")
 remote_dir = "Desktop/Yolo_test"
 
 ssh = paramiko.SSHClient()

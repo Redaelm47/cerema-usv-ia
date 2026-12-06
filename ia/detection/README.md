@@ -44,6 +44,7 @@ ia/detection/
 │   └── scene-blender-02.mp4                # Simulation réaliste Blender (vue dégagée)
 ├── programs/                               # Ensemble des bancs d'essai et scripts exécutables
 │   ├── live_pi_camera.py                   # Streaming direct de la caméra Pi sur PC (OpenCV / FFplay / YOLO)
+│   ├── live_ia_camera.py                   # Même flux en direct, avec YOLO et l'expert OCR de la chaîne
 │   ├── test_model.py                       # Évaluation standard sur Dataset_Global (--model best4 / best4_2)
 │   ├── test_degradation_benchmark.py       # Benchmark quantitatif de robustesse multi-dégradations
 │   ├── test_degradation_gouttes.py         # Test visuel spécialisé gouttes d'eau jusqu'à 100% (--compare)
