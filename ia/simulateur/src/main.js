@@ -134,14 +134,14 @@ class App {
     progress(0.3, 'Relief LiDAR et orthophotos IGN');
     let places = null;
     try {
-      await this.terrain.load('/data/', this.renderer);
-      places = await fetch('/data/places.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      await this.terrain.load('data/', this.renderer);
+      places = await fetch('data/places.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
     } catch (e) { console.warn('terrain not loaded', e); }
     this.places = places;
     this.meta = this.terrain.meta;
     progress(0.7, 'Modèles de navires');
     await tick();
-    if (params.get('models') !== '0') this.modelCount = await loadShipModels('/models/');
+    if (params.get('models') !== '0') this.modelCount = await loadShipModels('models/');
     progress(0.8, 'Trafic maritime');
     await tick();
     if (this.terrain.ready) {

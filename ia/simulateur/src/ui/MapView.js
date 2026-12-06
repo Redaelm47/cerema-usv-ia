@@ -130,7 +130,7 @@ export class MapView {
     this.hover = null;
     this.mouse = null;
     this.build();
-    fetch('/data/labels.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
+    fetch('data/labels.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
       if (!d) return;
       const order = { city: 0, town: 1, locality: 2, water: 3, landmark: 4, port: 5, point: 6, beach: 7 };
       this.labels = d.labels

@@ -155,7 +155,7 @@ export class Terrain {
     this.ready = false;
   }
 
-  async load(base = '/data/', renderer = null) {
+  async load(base = 'data/', renderer = null) {
     this.floatLinear = !!renderer && renderer.extensions.has('OES_texture_float_linear');
     const meta = await (await fetch(base + 'terrain.json')).json();
     this.meta = meta;
