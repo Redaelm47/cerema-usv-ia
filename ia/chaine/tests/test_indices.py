@@ -10,7 +10,7 @@ from chaine.indices import (Mesure, accord_fragments, accord_noms, classer_texte
                             trajet_impossible)
 from chaine.reidentification import PROBABLE, SUR, MemoireNavires, ReglagesReid, normaliser
 
-from .test_reidentification import DIM, memoire_avec, navire, ressemblant, vue
+from .test_reidentification import DIM, memoire_avec, navire, reinitialiser_hasard, ressemblant, vue
 
 PLAQUE = "BR 538217"
 
@@ -97,6 +97,9 @@ BLEU, ROUGE = couleur([1, 0, 0, 0] * 3), couleur([0, 0, 1, 0] * 3)
 
 
 class TestMemoireAvecIndices(unittest.TestCase):
+    def setUp(self):
+        reinitialiser_hasard()   # mêmes navires tirés, quel que soit l'ordre des tests
+
     def memoire(self, **indices):
         """Un navire en mémoire (apparence `base`) avec ses indices, et sa base pour les pistes suivantes."""
         base = navire()
@@ -140,9 +143,13 @@ class TestMemoireAvecIndices(unittest.TestCase):
         self.assertEqual(avec.indices["nom"], 1.0)
 
     def test_un_fragment_d_immatriculation_aide(self):
+        # 0,85 visé donne environ 0,83 mesuré à cause du bruit des vues : juste sous le seuil probable,
+        # et le fragment (+ 0,04) le fait passer. À 0,83, le résultat dépendait du tirage.
         memoire, base = self.memoire()
+        sans = self.piste(memoire, base, 0.85)
+        self.assertIsNone(sans)
         memoire.oublier(7)
-        trouve = self.piste(memoire, base, 0.83, textes={"BR5387": 1})
+        trouve = self.piste(memoire, base, 0.85, textes={"BR5387": 1})
         self.assertIsNotNone(trouve)
         self.assertEqual(trouve.indices["fragment"], 1.0)
 
