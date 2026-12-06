@@ -1,4 +1,4 @@
-# USV-IA
+# Sea Recon Drone
 
 **An autonomous surface drone that spots ships, identifies them and alerts the shore.**
 
@@ -8,11 +8,11 @@
 ![YOLO11](https://img.shields.io/badge/YOLO11-IMX500-111F68)
 ![Raspberry Pi 4](https://img.shields.io/badge/Raspberry_Pi_4-A22846?logo=raspberrypi&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-WebGL_2-000000?logo=threedotjs&logoColor=white)
-[![Simulator](https://img.shields.io/badge/Simulator-open_in_browser-0D9488)](https://redaelm47.github.io/cerema-usv-ia/)
+[![Simulator](https://img.shields.io/badge/Simulator-open_in_browser-0D9488)](https://redaelm47.github.io/sea-recon-drone/)
 
 A small catamaran patrols the Brest Goulet. Its camera finds a ship, the drone tracks it, guesses its type, moves closer to read the registration number, and sends a short alert to the ground station. Every decision is taken on board, on a Raspberry Pi 4.
 
-Student project, IMT Atlantique × Cerema, 2026-2027.
+Student project USV-IA (project 20), IMT Atlantique × Cerema, 2026-2027.
 
 <p align="center">
   <img src="docs/media/demo-chaine-ia.gif" width="640" alt="The onboard AI chain drives the drone in the 3D simulator: detection, approach, registration read, alert">
@@ -47,7 +47,7 @@ The message formats between the parts are in [`ia/INTERFACES.md`](ia/INTERFACES.
 
 ## Quick start
 
-Simulator, in the browser ([online version](https://redaelm47.github.io/cerema-usv-ia/), or locally with Node.js 20.19+):
+Simulator, in the browser ([online version](https://redaelm47.github.io/sea-recon-drone/), or locally with Node.js 20.19+):
 
 ```bash
 cd ia/simulateur && npm install && npm run dev        # http://127.0.0.1:5173
