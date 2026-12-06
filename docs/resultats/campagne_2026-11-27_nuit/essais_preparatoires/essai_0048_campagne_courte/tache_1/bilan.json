@@ -1,9 +1,0 @@
-{
- "episodes": 2,
- "heures_simulees": 0.033,
- "images": 600,
- "duree_reelle_s": 59.1,
- "heures_simulees_par_heure": 2.03,
- "detecteur": "best4_2",
- "appareil": "cuda:0"
-}
