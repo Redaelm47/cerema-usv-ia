@@ -201,6 +201,7 @@ def init_ocr():
     """Initialise de manière transparente l'expert OCR PaddleOCR ONNX depuis le sous-projet cerema-usv-ia."""
     global QUARTIERS_MAP
     search_paths = [
+        os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..")),   # ia/, depuis ia/detection/programs
         SCRIPT_DIR,
         os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..", "..", "cerema usv-ia", "cerema-usv-ia", "ia")),
         os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..", "cerema usv-ia", "cerema-usv-ia", "ia")),
